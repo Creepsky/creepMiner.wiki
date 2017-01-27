@@ -7,3 +7,5 @@ For successfully compilation & installation new Poco (v 1.7.6 and higher), you m
 After installation of neccessary package you can install Poco by script `install-poco.sh`.
 
 After installation of Poco, you can proceed to compile miner by command `make`. Installation isnt neccesary, miner should ready in subdirectory `/bin`.
+
+Miner was tested on pool "[pool.burstcoin.sk](http://www.burstcoin.sk/)" as working solution.
