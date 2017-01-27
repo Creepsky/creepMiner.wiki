@@ -1,0 +1,8 @@
+### Prerequisities:
+Development version of miner have dependencies to [project Poco](https://pocoproject.org/). Poco is available from repositories, but only in old version (v 1.3.6), which isnt usable for miner compilation process.
+
+For successfully compilation & installation new Poco (v 1.7.6 and higher), you must install development packages for source code. In Debian Jessie (v 8) you must install package `libssl-dev`.
+
+After installation of neccessary package you can install Poco by script `install-poco.sh`.
+
+After installation of Poco, you can proceed to compile & configure miner.
