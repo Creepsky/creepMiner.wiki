@@ -1,7 +1,63 @@
-## Linux
+# Compilation
 
-For Linux distributions please see [the Compilation & Installation in Debian Linux wiki page](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-in-Debian-Linux).
+If you want to compile the project by yourself, please read the following informations carefully.
 
-## Windows
+## Dependencies
 
-<placeholder>
+The project uses the following POCO C++ libraries (version 1.7.6+):
+- Net
+- Foundation
+- NetSSL
+- Crypto
+- Util
+- JSON
+
+You have to build and install them on your system to compile the project by yourself.
+
+The sources can be found on the [Homepage of POCO](https://pocoproject.org/download/index.html).
+Be sure to download the Complete Edition.
+
+If you want to use the CUDA version of creepMiner, [CUDA](https://developer.nvidia.com/cuda-downloads) needs to be installed.
+
+### Poco on Linux
+
+On Linux, the shared versions of Poco are used.
+
+You can execute the shell script **install_poco.sh** for downloading and installing Poco. Before calling the script, ensure you have the dependencies for Poco installed (OpenSSL development headers, should be pre installed on most systems).
+
+### Poco on Windows
+
+On Windows, the static versions of Poco are used.
+
+While the installation and usage of Poco on Linux is pretty simple, on Windows you have to do some additional work.
+
+After everything is done, you have to add an environment variable, that points to the location of Poco.
+
+Here you can find a [simple tutorial for setting environment variables](http://www.computerhope.com/issues/ch000549.htm).
+
+The name for the variable must be **POCO_ROOT** and have to target the root directory of Poco.
+
+### CUDA on Windows
+
+Like for Poco, CUDA needs an environment variable too.
+
+The name for the variable must be **CUDA_ROOT** and have to target the root directory of CUDA.
+
+## Building on Linux
+
+In the root directory, you can call the following commands:
+
+```
+make (all): build the project, output dir is /bin
+make clean: remove the compiled data in /bin
+```
+
+Also have a look at [the Compilation & Installation in Debian Linux wiki page](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-in-Debian-Linux).
+
+## Building on Windows
+
+Open the Visual Studio (2015) project creepMiner.sln and compile the project you need.
+
+## Building with CMake
+
+Alternativly you can build the project with CMake. Just use the CMakeLists in the root directory.
