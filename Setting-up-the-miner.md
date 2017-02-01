@@ -41,7 +41,17 @@ A valid configuration file could look like this
 	],
 	"Start Server": true,
 	"serverUrl": "http://192.168.0.999:8080",
-	"miningIntensity": 5
+	"miningIntensity": 5,
+	"passphrase" :
+	{
+		"algorithm" : "",
+		"decrypted" : "",
+		"deleteKey" : "",
+		"encrypted" : "",
+		"iterations" : "",
+		"key" : "",
+		"salt" : "",
+	}
 }
 ```
 
@@ -154,3 +164,40 @@ If a flag is set to true, it will be set in the miner application.
 | plot done | shows done plot files while searching for nonces |
 | dir done | shows done dirs while searching for nonces |
 | last winner | shows the winner of the last block (only with a valid wallet url) |
+
+## Passprase
+
+If you want to mine solo you need to enter your passphrase. Because it would against your privacy to leave it for everybody readable in the configuration file, the creepMiner is equiped with an en/decryption.
+
+### Algorithm (string, optional, default = "aes-256-cbc")
+
+This is the algorithm that is used for en/decryption. If you want to know all algorithms that you can use, use the command
+
+```
+openssl --help
+```
+
+### Decrypted (string, optional)
+
+If you enter your passphrase into this field, the creepMiner will encrypt it and write the encrypted version of it in the field **Encrypted**.
+After encryption the miner will clear this field!
+
+### DeleteKey (boolean, optional, default = true)
+
+If this field is true, the key is erased after every start of the miner.
+
+### Encrypted (string, optional)
+
+Here is the encrypted version of your passphrase located. It is automatically set when you first enter the passphrase into **decrypted**.
+
+### iterations (Integer, optional, default = 0)
+
+This field basically say how strong your passphrase gets encrypted (how often).
+
+### Key (string, optional)
+
+This is the passphrase for your encrypted passphrase. Without it, it is not possible to decrypt it again!
+
+### Salt (string, optional)
+
+The salt is an additional security for your encrypted passphrase.
