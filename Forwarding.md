@@ -2,6 +2,37 @@ Forwarding is a feature of the creepMiner that allows you to declare one creepMi
 
 The main purpose of this feature is to divide the mining rig into a network of miners, where every miner has his own responsibilty.
 
+## Howto
+
+To use the forwarding feature of the creepMiner, you have to activate the local HTTP server in the configuration file:
+
+```
+   ...
+   "Start Server": true,
+   "serverUrl" : "http://192.168.0.50:8080",
+   ...
+```
+
+Now you can connect other miners to the forwarding creepMiner:
+
+```
+   ...
+   "poolUrl" : "http://192.168.0.50:8080",
+   "miningInfoUrl" : "http://192.168.0.50:8080",
+   "walletUrl" : "http://192.168.0.50:8080",
+   ...
+```
+
+You don't have to set all 3 URLs (poolUrl, miningInfoUrl, walletUrl) to the URL of the creepMiner. You could just use it partially:
+
+```
+   ...
+   "poolUrl" : "http://pool.burst-team.us:8124",
+   "miningInfoUrl" : "http://192.168.0.50:8080",
+   "walletUrl" : "https://wallet.burst-team.us:8128",
+   ...
+```
+
 ## Example
 
 Let us say you have a mining network of 4 miners A, B, C, D, a Wallet W and a pool P.
