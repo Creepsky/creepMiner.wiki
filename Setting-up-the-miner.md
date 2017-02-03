@@ -17,6 +17,7 @@ A valid configuration file could look like this
 	"poolUrl": "http://pool.burstcoin.sk:8124",
 	"miningInfoUrl": "http://burst.lexitoshi.uk:8124",
 	"walletUrl": "https://wallet.burst-team.us:8128",
+	"maxPlotReaders" : 0,
 	"submissionMaxRetry": 3,
 	"timeout": 30,
 	"maxBufferSizeMB": 128,
@@ -78,6 +79,12 @@ You can leave this setting empty. Then it will be set to **poolUrl**.
 
 From here the miner will fetch all wallet data, for example the name of the accounts or the last winner.
 It can be an online wallet or a local wallet, run by you.
+
+## maxPlotReaders (number >= 0, optional, default = 0)
+
+This value sets the amount of asynchronous plot readers. Every plot reader reads a list of plot files inside a plot directory (or device).
+
+If this value is 0 (default), as many plot readers will be created as plot devices exist.
 
 ## submissionMaxRetry (number >= 0, required, default = 3)
 
@@ -142,7 +149,7 @@ Here are some examples
 
 The mining intensity sets the amount of verifier threads, that verify plot files asynchronously read by the plotfile-reader.
 
-Every verifier reads a part of the plotfile with the size of **[maxBufferSizeMB ](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#maxBufferSizeMB )** MB. So keep in mind.
+Every verifier reads a part of the plotfile with the size of **[maxBufferSizeMB ](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#maxBufferSizeMB )** MB.
 
 To speed up the whole process, also a queue with waiting verifications is used.
 
