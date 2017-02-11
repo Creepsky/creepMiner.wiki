@@ -21,20 +21,18 @@ A valid configuration file could look like this
 	"submissionMaxRetry": 3,
 	"timeout": 30,
 	"maxBufferSizeMB": 128,
-	"output": {
-		"progress": true,
-		"debug": false,
-		"nonce found": true,
-		"nonce found plot": false,
-		"nonce confirmed plot": true,
-		"plot done": false,
-		"dir done": false,
-		"last winner": true,
-		"error" :
-		{
-			"request" : false,
-			"response" : false
-		}
+	"logging" : {
+		"path" : "",
+		"config" : "information",
+		"general" : "information",
+		"miner" : "information",
+		"nonceSubmitter" : "information",
+		"plotReader" : "information",
+		"plotVerifier" : "information",
+		"server" : "fatal",
+		"session" : "error",
+		"socket" : "off",
+		"wallet" : "information"
 	},
 	"plots": [
 		"C:\\Plots",
@@ -156,21 +154,51 @@ To speed up the whole process, also a queue with waiting verifications is used.
 Keep in mind that if you exceed your amount of RAM, the mining process could get highly unstable (slow, wrong nonces)!
 A simplifyied rule is to calculate your needed RAM is: `maxBufferSizeMB * miningIntensity * 2 + maxBufferSizeMB * count of plot hard disks`
 
-## output flags
+## Logging
 
-Output-Flags can be set in the **output** block in the configuration file.
-If a flag is set to true, it will be set in the miner application.
+The creepMiner logs a lot of his work. Logging is done through different channels. Every channel has a level, that says what is logged. Additionally the creepMiner logs everything into a log file.
 
-| flag | description |
-| ---- | ----------- |
-| progress | the progress in percent while reading the plot files |
-| debug | debug messages |
-| nonce found | shows every found nonce with the deadline |
-| nonce found plot | (only in comination with **nonce found**) shows the plot file of found nonce |
-| nonce confirmed plot | shows the plot file of confirmed nonces |
-| plot done | shows done plot files while searching for nonces |
-| dir done | shows done dirs while searching for nonces |
-| last winner | shows the winner of the last block (only with a valid wallet url) |
+### Path (string, optional, default = "")
+
+The path, where the miner will create the log fthe path without the filename!
+
+### Level
+
+For every channel you can set the level in the configuration file.
+Choose between the following level
+
+| level | description |
+| ----- | ----------- |
+| off | Disable logging. |
+| fatal | A fatal error. The application will most likely terminate. This is the highest priority. |
+| critical | A critical error. The application might not be able to continue running successfully. |
+| error | An error. An operation did not complete successfully, but the application as a whole is not affected. |
+| warning | A warning. An operation completed with an unexpected result. |
+| notice | A notice, which is an information with just a higher priority. |
+| information | An informational message, usually denoting the successful completion of an operation. |
+| debug | A debugging message. |
+| trace | A tracing message. This is the lowest priority. |
+| all | Like trace. |
+
+For example, if you set the level to **information**, you get every message with a level of **information** of higher (notice, warning, error, critical, fatal).
+
+### Destinations
+
+There are a number of logger in the creepMiner, that describes from where the message is coming.
+You can set for every logger an own log level.
+
+| logger | description |
+| ------ | ----------- |
+| config | The configuration process. |
+| general | Generic messages, that don't fit anywhere else. |
+| miner | The mining process as a whole. (plot read and verify exclusive). |
+| nonceSubmitter | The nonce submission process. |
+| plotReader | The plot read process. |
+| plotVerifier | The plot verification process (read -> verifiy). |
+| server | Everything that belongs to the local webserver. |
+| session | Low level session messages (HTTP sessions for example). |
+| socket | Low level socket messages (read/send for example). |
+| wallet | Messages from the wallet. |
 
 ## Passprase
 
@@ -199,11 +227,16 @@ Here is the encrypted version of your passphrase located. It is automatically se
 
 ### iterations (Integer, optional, default = 0)
 
-This field basically say how strong your passphrase gets encrypted (how often).
+This field basically says how strong your passphrase gets encrypted (how often).
 
 ### Key (string, optional)
 
 This is the passphrase for your encrypted passphrase. Without it, it is not possible to decrypt it again!
+In combination with **DeleteKey = true**, this field gets deleted after every start of the creepMiner.
+This is done for security reasons.
+The key is like the password for your passphrase. It is your choice to let it stand in the config or to type it in every time after restart of the creepMiner.
+
+Remember: if you set **DeleteKey = false**, an attacker can get your key and decrypt your passphrase, because the whole algorithm is open source!
 
 ### Salt (string, optional)
 
