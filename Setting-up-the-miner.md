@@ -148,12 +148,9 @@ Here are some examples
 
 The mining intensity sets the amount of verifier threads, that verify plot files asynchronously read by the plotfile-reader.
 
-Every verifier reads a part of the plotfile with the size of **[maxBufferSizeMB ](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#maxBufferSizeMB )** MB.
+Every verifier reads a part of a plotfile with the size of maximal **[maxBufferSizeMB](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#maxBufferSizeMB )** MB.
 
-To speed up the whole process, also a queue with waiting verifications is used.
-
-Keep in mind that if you exceed your amount of RAM, the mining process could get highly unstable (slow, wrong nonces)!
-A simplifyied rule is to calculate your needed RAM is: `maxBufferSizeMB * miningIntensity * 2 + maxBufferSizeMB * count of plot hard disks`
+In sum, never more then **maxBufferSizeMB** MB of RAM are used.
 
 ## Logging
 
