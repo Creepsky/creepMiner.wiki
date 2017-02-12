@@ -100,7 +100,8 @@ You should set this setting to a value between 20 and 60 seconds. The more activ
 
 ## maxBufferSizeMB (integer > 0, optional, default = 128)
 
-Every created plotfile-reader gets an own stack of a buffer with the size of **maxBufferSizeMB** MB.
+This is the maximal global amount of RAM used during the mining process.
+All plot readers share the same cummulative amount, so try find a high enough value to supply all readers with memory. Otherwise the RAM can be the bottleneck.
 
 ## plots (array[string], required)
 
