@@ -13,3 +13,8 @@ Then change the run.sh-file to:
 
 Then use `sudo ldconfig` to update the library cache.   
 Now you can `cd` into creepMiner/bin and start the Miner using `./creepMiner`.
+
+
+
+
+If you want to, I would be glad if you donate to my Burst-Address: BURST-7F9H-KPAG-543J-6VL86
