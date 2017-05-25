@@ -52,6 +52,12 @@ make (all): build the project, output dir is /bin
 make clean: remove the compiled data in /bin
 ```
 
+If you want to run the creepMiner as a service, add the following parameter to your `make` command.
+
+```
+make ... LOGGING=service
+```
+
 Also have a look at [the Compilation & Installation in Debian Linux wiki page](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-in-Debian-Linux).
 
 ## Building on Windows
