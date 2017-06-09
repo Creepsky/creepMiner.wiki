@@ -37,6 +37,8 @@ Here you can find a [simple tutorial for setting environment variables](http://w
 
 The name for the variable must be **POCO_ROOT** and have to target the root directory of Poco.
 
+### POCO on macOS
+
 ### CUDA on Windows
 
 Like for Poco, CUDA needs an environment variable too.
@@ -63,6 +65,8 @@ Also have a look at [the Compilation & Installation in Debian Linux wiki page](h
 ## Building on Windows
 
 Open the Visual Studio (2015) project creepMiner.sln and compile the project you need.
+
+## Building on macOS
 
 ## Building with CMake
 
