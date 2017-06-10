@@ -83,6 +83,11 @@ Open the Visual Studio (2015) project creepMiner.sln and compile the project you
 
 ## Building on macOS
 
+You need to install CMake, for example with [Homebrew](https://brew.sh):
+```
+brew install cmake
+```
+
 Open CMakeLists.txt with [Qt Creator](https://www.qt.io/ide/) and compile the project you need.
 
 ## Building with CMake
