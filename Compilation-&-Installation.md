@@ -39,6 +39,21 @@ The name for the variable must be **POCO_ROOT** and have to target the root dire
 
 ### POCO on macOS
 
+On macOS, the shared versions of Poco are used.
+
+Just use [Homebrew](https://brew.sh) to install Poco:
+```
+brew install poco
+```
+
+### OpenSSL on macOS
+
+You can use [Homebrew](https://brew.sh) to install OpenSSL developer headers:
+```
+brew install openssl
+ln -s /usr/local/opt/openssl/include/openssl /usr/local/include/openssl
+```
+
 ### CUDA on Windows
 
 Like for Poco, CUDA needs an environment variable too.
@@ -67,6 +82,8 @@ Also have a look at [the Compilation & Installation in Debian Linux wiki page](h
 Open the Visual Studio (2015) project creepMiner.sln and compile the project you need.
 
 ## Building on macOS
+
+Open CMakeLists.txt with [Qt Creator](https://www.qt.io/ide/) and compile the project you need.
 
 ## Building with CMake
 
