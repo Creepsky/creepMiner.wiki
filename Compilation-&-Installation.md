@@ -88,7 +88,13 @@ You need to install CMake, for example with [Homebrew](https://brew.sh):
 brew install cmake
 ```
 
-Open CMakeLists.txt with [Qt Creator](https://www.qt.io/ide/) and compile the project you need.
+Then compile using terminal:
+```
+cmake -DCMAKE_BUILD_TYPE=Release .
+make
+```
+
+Or open CMakeLists.txt with [Qt Creator](https://www.qt.io/ide/) and compile the project you need.
 
 ## Building with CMake
 
