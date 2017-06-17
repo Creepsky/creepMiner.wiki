@@ -37,6 +37,8 @@ Here you can find a [simple tutorial for setting environment variables](http://w
 
 The name for the variable must be **POCO_ROOT** and have to target the root directory of Poco.
 
+Don't forget to install [VCRedist2015](https://www.microsoft.com/en-gb/download/details.aspx?id=48145) and [VCRedist2013](https://www.microsoft.com/en-us/download/details.aspx?id=40784).
+
 ### POCO on macOS
 
 On macOS, the shared versions of Poco are used.
