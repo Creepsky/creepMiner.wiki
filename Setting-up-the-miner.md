@@ -17,6 +17,7 @@ A valid configuration file could look like this
     "logging" : {
         "config" : "information",
         "general" : "information",
+        "logfile" : false,
         "miner" : "information",
         "nonceSubmitter" : "information",
         "output" : {
@@ -37,6 +38,7 @@ A valid configuration file could look like this
         "wallet" : "fatal"
     },
     "mining" : {
+        "getMiningInfoInterval" : 3,
         "intensity" : 3,
         "maxBufferSizeMB" : 256,
         "maxPlotReaders" : 0,
@@ -61,6 +63,7 @@ A valid configuration file could look like this
             "submission" : "http://pool.burstcoin.ro:8080",
             "wallet" : "https://wallet.burstcoin.ro:443"
         },
+        "useInsecurePlotfiles" : false,
         "walletRequestRetryWaitTime" : 3,
         "walletRequestTries" : 5
     },
@@ -158,6 +161,13 @@ Every output is a boolean that indicates, if the output will be seen.
 
 ## mining
 
+### getMiningInfoInterval
+
+integer >= 1, default = 3
+
+The get mining info interval determines, how often the miner will ask for the mining info on server.
+The value is in seconds.
+
 ### miningIntensity
 
 integer >= 0, optional, default = 3
@@ -170,10 +180,13 @@ In sum, never more then **maxBufferSizeMB** MB of RAM are used.
 
 ### maxBufferSizeMB
 
-integer > 0, optional, default = 256
+integer >= 0, optional, default = 256
 
 This is the maximal global amount of RAM used during the mining process.
 All plot readers share the same cummulative amount, so try find a high enough value to supply all readers with memory. Otherwise the RAM can be the bottleneck.
+
+If the value is 0, the miner will use as many memory, as it needs.
+However, this can cause problems on very large files.
 
 ### maxPlotReaders
 
@@ -326,6 +339,13 @@ This value sets the wait time between every non successful wallet request.
 integer, optional, default = 5
 
 This value sets the maximal tries for a wallet request.
+
+### useInsecurePlotfiles
+
+boolean, default = false
+
+If you set this option to true, the miner will use also plotfiles, that can cause undefined behaviour while doing so.
+These are for example plotfiles, that are read while plotted, or have a malformed staggersize.
 
 ## webserver
 
