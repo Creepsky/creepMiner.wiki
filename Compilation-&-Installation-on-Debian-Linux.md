@@ -10,12 +10,19 @@ After installation of Poco, you can proceed to compile miner by command `make`. 
 
 Miner (v1.6.0) was tested on pool "[pool.burstcoin.sk](http://www.burstcoin.sk/)" as working solution.
 
---Tested Ubuntu 16.04 installation--
+### --Tested Ubuntu 16.04 installation--
 sudo apt-get update
+
 sudo apt-get install git
+
 sudo apt-get install build-essential
+
 sudo apt-get install libssl-dev
+
 sudo git clone https://github.com/Creepsky/creepMiner.git
+
 cd creepMiner/
+
 sudo ./install-poco.sh
+
 sudo make
