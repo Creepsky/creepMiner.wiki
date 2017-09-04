@@ -3,6 +3,9 @@
 - [git](https://git-scm.com/download/win)
 - a C++ compiler that is aware of C++14 (like [Visual Studio](https://www.visualstudio.com))
 - [CMake](https://cmake.org/download)
+- [VCRedist2013](https://www.microsoft.com/en-us/download/details.aspx?id=40784)
+- [VCRedist2015](https://www.microsoft.com/en-us/download/details.aspx?id=48145)
+- [VCRedist2017](https://go.microsoft.com/fwlink/?LinkId=746572)
 
 ### OpenSSL
 
