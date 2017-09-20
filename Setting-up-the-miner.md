@@ -86,7 +86,7 @@ Most of the present settings should be self explanatory, but let's have a look a
 
 Urls look always like this: `<scheme>://<host>:<port>`.
 - Scheme is the protocol, that is used (http, https, ftp, ftps, ...).
-- Host is the destination ip or canonical name for the ip (192.168.0.999, localhost, google, ...).
+- Host is the destination ip or canonical name for the ip (192.168.0.255, localhost, google, ...).
 - Port is the destination port, where the protocol is usually listening for incoming requests (80, 21, ...).
 
 ## logging
