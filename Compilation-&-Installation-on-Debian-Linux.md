@@ -48,7 +48,7 @@ cd creepMiner
 
 Run the POCO install script (it will download and install POCO for you):
 ```
-sh ./install_poco.sh
+sh ./install-poco.sh
 ```
 
 Create your makefile using cmake (use this [build with cmake documentation](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake)):
