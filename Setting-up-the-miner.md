@@ -85,6 +85,7 @@ A valid configuration file could look like this
     },
     "webserver" : {
         "activeConnections" : 16,
+        "calculateEveryDeadline" : false,
         "connectionQueue" : 100,
         "credentials" : {
             "pass" : "",
