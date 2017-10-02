@@ -51,17 +51,18 @@ Run the POCO install script (it will download and install POCO for you):
 sh ./install-poco.sh
 ```
 
+If you want to use your GPU, install the [CUDA SDK](https://developer.nvidia.com/cuda-downloads)(or OpenCL; remember: CUDA has OpenCL already included).
+
 Create your makefile using cmake (use this [build with cmake documentation](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake)):
 ```
-cmake -DCMAKE_BUILD_TYPE=RELEASE -DCPU_INSTRUCTION_SET=AVX2
-or
-cmake -DCMAKE_BUILD_TYPE=RELEASE -DCPU_INSTRUCTION_SET=AVX
-or
-cmake -DCMAKE_BUILD_TYPE=RELEASE -DCPU_INSTRUCTION_SET=SSE4
-or
-cmake -DCMAKE_BUILD_TYPE=RELEASE -DCPU_INSTRUCTION_SET=SSE2
-or
-cmake -DCMAKE_BUILD_TYPE=RELEASE
+for CPU + GPU:
+cmake CMakeLists.txt
+
+for CPU only:
+cmake CMakeLists.txt -DNO_GPU=ON
+
+for SSE2 only:
+cmake CMakeLists.txt -DMINIMAL_BUILD=ON
 ```
 
 Make the miner:
