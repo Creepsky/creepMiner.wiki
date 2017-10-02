@@ -96,7 +96,7 @@ A valid configuration file could look like this
         "forwardUrls" : [
         ],
         "start" : true,
-        "url" : "http://192.168.0.100:8080"
+        "url" : "http://192.168.0.101:8080"
     }
 }
 ```
