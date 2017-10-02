@@ -55,7 +55,7 @@ A valid configuration file could look like this
         "gpuDevice" : 0,
         "gpuPlatform" : 0,
         "intensity" : 3,
-        "maxBufferSizeMB" : 256,
+        "maxBufferSizeMB" : 0,
         "maxPlotReaders" : 0,
         "passphrase" : {
             "algorithm" : "aes-256-cbc",
@@ -69,7 +69,7 @@ A valid configuration file could look like this
         "plots" : [
         ],
         "processorType" : "CPU",
-        "rescanEveryBlock" : true,
+        "rescanEveryBlock" : false,
         "submissionMaxRetry" : 5,
         "targetDeadline" : "0y 1m 0d 00:00:00",
         "timeout" : 45,
@@ -84,9 +84,9 @@ A valid configuration file could look like this
         "walletRequestTries" : 5
     },
     "webserver" : {
-        "activeConnections" : 16,
+        "activeConnections" : 4,
         "calculateEveryDeadline" : false,
-        "connectionQueue" : 100,
+        "connectionQueue" : 30,
         "credentials" : {
             "pass" : "",
             "user" : ""
@@ -96,7 +96,7 @@ A valid configuration file could look like this
         "forwardUrls" : [
         ],
         "start" : true,
-        "url" : "http://localhost:8080"
+        "url" : "http://192.168.0.100:8080"
     }
 }
 ```
@@ -266,7 +266,7 @@ In sum, never more then **maxBufferSizeMB** MB of RAM are used.
 
 ### maxBufferSizeMB
 
-integer >= 0, optional, default = 256
+integer >= 0, optional, default = 0
 
 This is the maximal global amount of RAM used during the mining process.
 All plot readers share the same cummulative amount, so try find a high enough value to supply all readers with memory. Otherwise the RAM can be the bottleneck.
