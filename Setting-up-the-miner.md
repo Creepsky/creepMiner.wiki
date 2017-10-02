@@ -54,7 +54,7 @@ A valid configuration file could look like this
         "getMiningInfoInterval" : 3,
         "gpuDevice" : 0,
         "gpuPlatform" : 0,
-        "intensity" : 3,
+        "intensity" : 1,
         "maxBufferSizeMB" : 0,
         "maxPlotReaders" : 0,
         "passphrase" : {
