@@ -25,20 +25,35 @@ A valid configuration file could look like this
             "lastWinner" : true,
             "nonceConfirmed" : true,
             "nonceFound" : true,
+            "nonceFoundTooHigh" : false,
             "nonceSent" : true,
             "plotDone" : false
         },
+        "outputType" : "terminal",
         "path" : "",
         "logfile" : false,
         "plotReader" : "information",
         "plotVerifier" : "information",
+        "progressBar" : {
+            "fancy" : true,
+            "steady" : true
+        },
         "server" : "fatal",
         "session" : "error",
         "socket" : "off",
+        "useColors" : true,
         "wallet" : "fatal"
     },
     "mining" : {
+        "benchmark" : {
+            "active" : false,
+            "interval" : 60
+        },
+        "bufferChunkCount" : 8,
+        "cpuInstructionSet" : "SSE2",
         "getMiningInfoInterval" : 3,
+        "gpuDevice" : 0,
+        "gpuPlatform" : 0,
         "intensity" : 3,
         "maxBufferSizeMB" : 256,
         "maxPlotReaders" : 0,
@@ -47,14 +62,14 @@ A valid configuration file could look like this
             "decrypted" : "",
             "deleteKey" : false,
             "encrypted" : "",
-            "iterations" : 0,
+            "iterations" : 1000,
             "key" : "",
             "salt" : ""
         },
         "plots" : [
-            "C:\\plots",
-            "/Users/uraymeiviar/Documents/plots"
         ],
+        "processorType" : "CPU",
+        "rescanEveryBlock" : true,
         "submissionMaxRetry" : 5,
         "targetDeadline" : "0y 1m 0d 00:00:00",
         "timeout" : 45,
@@ -64,16 +79,21 @@ A valid configuration file could look like this
             "wallet" : "https://wallet.burstcoin.ro:443"
         },
         "useInsecurePlotfiles" : false,
+        "wakeUpTime" : 0,
         "walletRequestRetryWaitTime" : 3,
         "walletRequestTries" : 5
     },
     "webserver" : {
+        "activeConnections" : 16,
+        "connectionQueue" : 100,
         "credentials" : {
-            "hashed-pass" : "",
-            "hashed-user" : "",
-            "plain-pass" : "",
-            "plain-user" : ""
+            "pass" : "",
+            "user" : ""
         },
+        "cumulatePlotsizes" : true,
+        "forwardMinerNames" : true,
+        "forwardUrls" : [
+        ],
         "start" : true,
         "url" : "http://localhost:8080"
     }
@@ -156,10 +176,63 @@ Every output is a boolean that indicates, if the output will be seen.
 | lastWinner | Shows the winner of the last block |
 | nonceConfirmed | Shows confirmed deadlines |
 | nonceFound | Shows found deadlines |
+| nonceFoundTooHigh | Shows found deadlines that are over the target deadline |
 | nonceSent | Shows deadlines that were send to the server |
 | plotDone | Shows every plot file that has been successfully read |
 
+### progressBar
+#### fancy
+
+boolean, default = true
+
+When true, the progress bar will be a visual instead of only characters.
+
+#### steady
+
+boolean, default = true
+
+When true, the progress bar is always at the bottom of the terminal, when visible.
+Also it only takes max. one line.
+
+### useColors
+
+boolean, default = true
+
+When true, colors are used in the terminal for output.
+
 ## mining
+
+### benchmark
+#### active
+
+boolean, default = false
+
+When true, a benchmark is run during mining and written every <interval> seconds to a file called `benchmark.cvs`.
+
+#### interval
+
+int, >= 0, default = 60
+
+The interval, in which the benchmark is written into the file `benchmark.cvs` in seconds.
+
+### bufferChunkCount
+
+int, >= 2, default = 8
+
+This is the amount of chunks, in which the buffer is split.
+Every chunk is only used by one memory unit (plot data), even if its smaller than the chunk count.
+
+Preferable a number `2^n`.
+
+### cpuInstructionSet
+
+string, default = SSE2
+
+This is the CPU instruction set, that is used while CPU mining.
+It can be one of the following values:
+`SSE2, SSE4, AVX, AVX2`
+
+For using a CPU instruction set, the miner needs to be built with this feature (see [CMake flags](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*)).
 
 ### getMiningInfoInterval
 
@@ -167,6 +240,18 @@ integer >= 1, default = 3
 
 The get mining info interval determines, how often the miner will ask for the mining info on server.
 The value is in seconds.
+
+### gpuDevice
+
+int >= 0, default = 0
+
+This is the GPU device index inside the gpuPlatform, that is used during GPU mining.
+
+### gpuPlatform
+
+int >= 0, default = 0
+
+This is the GPU platform index, that is used during GPU mining.
 
 ### miningIntensity
 
@@ -261,6 +346,24 @@ The miner will parse the paths and will create for every partitions (C:\, D:\, .
 
 On Linux, this can get a problem, because the file tree looks different, here the partitions become the top directory of the path (/media, ~/, ...).
 
+### processorType
+
+string, default = CPU
+
+This is the processing unit, that is used during mining.
+It can be one of the following values:
+
+`CPU, CUDA, OPENCL`
+
+When using CPU, **cpuInstructionSet** is used as the CPU instruction set for the CPU.
+
+### rescanEveryBlock
+
+boolean, default = false
+
+Indicates, if the plot files inside the **plots** are scanned before the start of every block.
+This can be useful to add new plot files without shutting down the miner.
+
 ### submissionMaxRetry
 
 number >= 0, required, default = 5
@@ -347,37 +450,69 @@ boolean, default = false
 If you set this option to true, the miner will use also plotfiles, that can cause undefined behaviour while doing so.
 These are for example plotfiles, that are read while plotted, or have a malformed staggersize.
 
+### wakeUpTime
+
+int >= 0, default = 0
+
+When set to a value > 0, the wake up function is used every **wakeUpTime** seconds.
+The miner will send simple read instruction to all HDDs, to prevent them from sleeping.
+
 ## webserver
+
+### activeConnections
+
+int >= 1, default = 4
+
+The amount of open connection handlers, that are processing incoming requests to the webserver.
+
+### calculateEveryDeadline
+
+boolean, default = false
+
+If true, the miner will calculate every incoming deadline, that needs to be forwarded.
+Otherwise the miner will try to parse the deadlines from predefined fields inside the request.
+
+### connectionQueue
+
+int >= 1, default = 30
+
+The amount of places in the list of connections, that are handled, whenever an active connection handler has time for it.
+When the queue is full, no more connections can be accepted, until the queue has 1 place left again.
 
 ### credentials
 
-#### hashed-pass
+#### pass
 
 string, optional, default = ""
 
-This value is the hashed value of the password for the webserver.
-It will be populated by the miner, when a plain-password is set.
+This value is the value of the password for the webserver.
+It will be hashed by the miner, when a plain-password is set.
 
-#### hashed-user
-
-string, optional, default = ""
-
-This value is the hashed value of the username for the webserver.
-It will be populated by the miner, when a plain-user is set.
-
-#### plain-pass
+#### user
 
 string, optional, default = ""
 
-This value is the plain password for the webserver.
-If set, it will be hashed an written into `hahsed-pass`. Then the plain pass will be removed.
+This value is the value of the username for the webserver.
+It will be hashed by the miner, when a plain-user is set.
 
-#### plain-user
+### cumulatePlotsizes
 
-string, optional, default = ""
+boolean, default = true
 
-This value is the plain user for the webserver.
-If set, it will be hashed an written into `hahsed-user`. Then the plain user will be removed.
+If true, the miner adds the total plot size amount of all miners, that submit deadlines to the webserver.
+
+### forwardMinerNames
+
+boolean, default = true
+
+If true, the real name of the deadline submitting miner is forwarded to the destination, instead of the name of the forwarding creepMiner.
+
+### forwardUrls
+
+array[strings], default = empty
+
+This is the whitelist for all URLs, that are allowed to be forwarded by the miner.
+The strings are read as a regex value.
 
 ### start
 
