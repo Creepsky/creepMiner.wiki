@@ -27,6 +27,6 @@ brew install cmake
 
 1. clone the git repository (`git clone https://github.com/Creepsky/creepMiner`)
 2. go to the cloned directory (`cd creepMiner`)
-3. create a makefile [with CMake](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake) (`cmake -DCMAKE_BUILD_TYPE=RELEASE ...`)
+3. create a makefile [with CMake](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*) (`cmake -DCMAKE_BUILD_TYPE=RELEASE ...`)
 4. make the project (`make`)
 5. *optional*: install the project (`make install`)
