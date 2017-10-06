@@ -52,6 +52,9 @@ sh ./install-poco.sh
 ```
 
 If you want to use your GPU, install the [CUDA SDK](https://developer.nvidia.com/cuda-downloads)(or OpenCL; remember: CUDA has OpenCL already included).
+```
+apt install nvidia-cuda-toolkit
+```
 
 Create your makefile using cmake (use this [build with cmake documentation](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake)):
 ```
