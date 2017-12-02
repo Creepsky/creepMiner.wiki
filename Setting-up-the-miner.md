@@ -282,7 +282,7 @@ This value sets the amount of asynchronous plot readers. Every plot reader reads
 
 If this value is 0 (default), as many plot readers will be created as plot devices exist.
 
-### passprase
+### passphrase
 
 If you want to mine solo you need to enter your passphrase. Because it would against your privacy to leave it for everybody readable in the configuration file, the creepMiner is equiped with an en/decryption.
 
