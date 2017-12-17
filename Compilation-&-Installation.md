@@ -1,6 +1,10 @@
 # Compilation
 
-If you want to compile the project by yourself, please read the following informations carefully.
+The easiest way to compile the project is to use [conan](https://conan.io/downloads) in combination with [CMake](https://cmake.org/download/).
+
+Please follow the [Compilation & Installation with Conan tutorial](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-Conan).
+
+Otherwise, read the following informations carefully.
 
 ## Dependencies
 
