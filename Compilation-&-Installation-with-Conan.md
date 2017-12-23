@@ -22,3 +22,5 @@ cmake CMakeLists.txt
 ```
 
 Have a look at what the different [CMake flags](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*#cmake-flags) mean.
+
+3. The last step is to make the project with `make` (use `make -j <number of cores>` for a faster compilation time)
