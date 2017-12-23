@@ -8,7 +8,7 @@
 2. now you can build the miner with cmake
 
 ```
-cmake CMakeLists-Conan.txt
+cmake CMakeLists.txt
     -DCMAKE_BUILD_TYPE={DEBUG|RELEASE|MINSIZEREL|RELWITHDEBINFO}
     [-b <your/binary/path>]
     [-DCMAKE_INSTALL_PREFIX:PATH=<your/install/path>]
