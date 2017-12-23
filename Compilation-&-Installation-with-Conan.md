@@ -4,7 +4,7 @@
 
 ## Download the dependencies with conan
 
-1. go to the creepMiner root dir and enter `conan install`
+1. go to the creepMiner root dir and enter `conan install --build=missing` (if you have difficulties with building, try this command instead: `conan install --build=missing -s compiler.libcxx=libstdc++11`)
 2. now you can build the miner with cmake
 
 ```
