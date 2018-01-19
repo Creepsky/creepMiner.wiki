@@ -1,3 +1,5 @@
+Require g++ >= 4.9
+
 Change to root-mode:
 ```
 su
