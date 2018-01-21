@@ -1,6 +1,7 @@
 ## Install Conan
 1. install [python](https://www.python.org/downloads)
-2. open your console and install conan with `pip install conan`
+2. install [pip](https://pip.pypa.io/en/stable/installing)
+3. open your console and install conan with `pip install conan`
 
 ## Download the dependencies with conan
 
