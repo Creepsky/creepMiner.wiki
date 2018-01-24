@@ -1,8 +1,29 @@
 # FAQ
 
+* [General]()
+  * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ/_edit#why-are-there-different-executables)
 * [Webserver](https://github.com/Creepsky/creepMiner/wiki/_new#webserver)
   * [What does 'You are running the webserver without protecting it with an username and/or password!' mean?](https://github.com/Creepsky/creepMiner/wiki/_new#what-does-you-are-running-the-webserver-without-protecting-it-with-an-username-andor-password-mean)
   * [My webinterface is showing a page, but no data](https://github.com/Creepsky/creepMiner/wiki/_new#my-webinterface-is-showing-a-page-but-no-data)
+
+## Why are there different executables?
+
+Have a look at this line that shows up when you start the miner:
+
+![compilation_units](https://user-images.githubusercontent.com/8005422/35326383-d4c6653c-00f6-11e8-8ea3-e219c71f96e3.PNG)
+
+It shows, what processor types can be used in your config file.
+```
+-<option>: feature is not present
++<option>: feature is present
+```
+
+| executable           | description                                       |
+| -------------------- | ------------------------------------------------- |
+| creepMiner(.exe)     | compiled with `+CUDA +OPENCL +SSE4 +AVX +AVX2`    |
+| creepMiner-cpu(.exe) | compiled with `-CUDA -OPENCL +SSE4 +AVX +AVX2`    |
+
+So basically the non-cpu version is also compiled with support for GPUs.
 
 ## Webserver
 
