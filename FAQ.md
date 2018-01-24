@@ -24,6 +24,7 @@ It shows, what processor types can be used in your config file.
 | creepMiner-cpu(.exe) | compiled with `-CUDA -OPENCL +SSE4 +AVX +AVX2`    |
 
 So basically the non-cpu version is also compiled with support for GPUs.
+You can customize your own version by using [CMake flags](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*).
 
 ## Webserver
 
