@@ -1,12 +1,14 @@
 # FAQ
 
-* [General]()
-  * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ/#why-are-there-different-executables)
-* [Webserver](https://github.com/Creepsky/creepMiner/wiki/#webserver)
-  * [What does 'You are running the webserver without protecting it with an username and/or password!' mean?](https://github.com/Creepsky/creepMiner/wiki/#what-does-you-are-running-the-webserver-without-protecting-it-with-an-username-andor-password-mean)
-  * [My webinterface is showing a page, but no data](https://github.com/Creepsky/creepMiner/wiki/#my-webinterface-is-showing-a-page-but-no-data)
+* [General](https://github.com/Creepsky/creepMiner/wiki/FAQ#general)
+  * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ#why-are-there-different-executables)
+* [Webserver](https://github.com/Creepsky/creepMiner/wiki/FAQ#webserver)
+  * [What does 'You are running the webserver without protecting it with an username and/or password!' mean?](https://github.com/Creepsky/creepMiner/wiki/FAQ#what-does-you-are-running-the-webserver-without-protecting-it-with-an-username-andor-password-mean)
+  * [My webinterface is showing a page, but no data](https://github.com/Creepsky/creepMiner/wiki/FAQ#my-webinterface-is-showing-a-page-but-no-data)
 
-## Why are there different executables?
+## General
+
+### Why are there different executables?
 
 Have a look at this line that shows up when you start the miner:
 
