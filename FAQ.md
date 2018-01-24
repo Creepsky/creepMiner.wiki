@@ -1,10 +1,10 @@
 # FAQ
 
 * [General]()
-  * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ/_edit#why-are-there-different-executables)
-* [Webserver](https://github.com/Creepsky/creepMiner/wiki/_new#webserver)
-  * [What does 'You are running the webserver without protecting it with an username and/or password!' mean?](https://github.com/Creepsky/creepMiner/wiki/_new#what-does-you-are-running-the-webserver-without-protecting-it-with-an-username-andor-password-mean)
-  * [My webinterface is showing a page, but no data](https://github.com/Creepsky/creepMiner/wiki/_new#my-webinterface-is-showing-a-page-but-no-data)
+  * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ/#why-are-there-different-executables)
+* [Webserver](https://github.com/Creepsky/creepMiner/wiki/#webserver)
+  * [What does 'You are running the webserver without protecting it with an username and/or password!' mean?](https://github.com/Creepsky/creepMiner/wiki/#what-does-you-are-running-the-webserver-without-protecting-it-with-an-username-andor-password-mean)
+  * [My webinterface is showing a page, but no data](https://github.com/Creepsky/creepMiner/wiki/#my-webinterface-is-showing-a-page-but-no-data)
 
 ## Why are there different executables?
 
