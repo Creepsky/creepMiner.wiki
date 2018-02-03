@@ -2,6 +2,10 @@
 
 * [General](https://github.com/Creepsky/creepMiner/wiki/FAQ#general)
   * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ#why-are-there-different-executables)
+* [Mining](https://github.com/Creepsky/creepMiner/wiki/FAQ#mining)
+  * [I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?](https://github.com/Creepsky/creepMiner/wiki/FAQ#i-have-multiple-miners-pointing-to-the-same-pool-it-shows-the-wrong-capacity-what-can-i-do)
+  * [A plotreader just crashed while reading!](https://github.com/Creepsky/creepMiner/wiki/FAQ#a-plotreader-just-crashed-while-reading)
+    * [bad allocation](https://github.com/Creepsky/creepMiner/wiki/FAQ#bad-allocation)
 * [Webserver](https://github.com/Creepsky/creepMiner/wiki/FAQ#webserver)
   * [What does 'You are running the webserver without protecting it with an username and/or password!' mean?](https://github.com/Creepsky/creepMiner/wiki/FAQ#what-does-you-are-running-the-webserver-without-protecting-it-with-an-username-andor-password-mean)
   * [My webinterface is showing a page, but no data](https://github.com/Creepsky/creepMiner/wiki/FAQ#my-webinterface-is-showing-a-page-but-no-data)
@@ -27,6 +31,36 @@ It shows, what processor types can be used in your config file.
 
 So basically the non-cpu version is also compiled with support for GPUs.
 You can customize your own version by using [CMake flags](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*).
+
+## Mining
+
+### I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?
+
+Use the [forwarding feature](https://github.com/Creepsky/creepMiner/wiki/Forwarding) by simply pointing all miners to one forwarding miner in this configuration section:
+
+```
+"mining" : {
+    "urls" : {
+        "miningInfo" : "http://<IP>:<PORT>",
+        "submission" : "http://<IP>:<PORT>",
+        "wallet" : "https://wallet.burstcoin.ro"
+    }
+}
+```
+
+### A plotreader just crashed while reading!
+
+When something bad happens during the reading process, the plotreader are able to fetch the error and recover.
+However, they will stop to read the current drive and continue with the next one.
+
+#### bad allocation
+The OS could not allocate enough memory for the process.
+Change this section in the configuration file to limit the maximum amount of memory:
+```
+"mining" : {
+    "maxBufferSizeMB" : 0
+}
+```
 
 ## Webserver
 
