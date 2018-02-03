@@ -7,30 +7,57 @@ The main purpose of this feature is to divide the mining rig into a network of m
 To use the forwarding feature of the creepMiner, you have to activate the local HTTP server in the configuration file:
 
 ```
-   ...
-   "Start Server": true,
-   "serverUrl" : "http://192.168.0.50:8080",
-   ...
+For newer releases
+------------------
+"webserver" : {
+   "start" : true,
+   "url" : "http://<IP>:<PORT>"
+}
+
+For older releases
+------------------
+"Start Server": true,
+"serverUrl" : "http://<IP>:<PORT>",
 ```
 
 Now you can connect other miners to the forwarding creepMiner:
 
 ```
-   ...
-   "poolUrl" : "http://192.168.0.50:8080",
-   "miningInfoUrl" : "http://192.168.0.50:8080",
-   "walletUrl" : "http://192.168.0.50:8080",
-   ...
+For newer releases
+------------------
+"mining" : {
+   "urls" : {
+      "miningInfo" : "http://<IP>:<PORT>",
+      "submission" : "http://<IP>:<PORT>",
+      "wallet" : "http://<IP>:<PORT>"
+   }
+}
+
+For older releases
+------------------
+"poolUrl" : "http://<IP>:<PORT>",
+"miningInfoUrl" : "http://<IP>:<PORT>",
+"walletUrl" : "http://<IP>:<PORT>"
 ```
 
-You don't have to set all 3 URLs (poolUrl, miningInfoUrl, walletUrl) to the URL of the creepMiner. You could just use it partially:
+You don't have to set all 3 URLs to the URL of the forwarding miner. You could just use it partially:
 
 ```
-   ...
-   "poolUrl" : "http://pool.burst-team.us:8124",
-   "miningInfoUrl" : "http://192.168.0.50:8080",
-   "walletUrl" : "https://wallet.burst-team.us:8128",
-   ...
+For newer releases
+------------------
+"mining" : {
+   "urls" : {
+      "miningInfo" : "http://http://your.pool.com:8124",
+      "submission" : "http://<IP>:<PORT>",
+      "wallet" : "https://your.wallet.com:8124"
+   }
+}
+
+For older releases
+------------------
+"poolUrl" : "http://your.pool.com:8124",
+"miningInfoUrl" : "http://<IP>:<PORT>",
+"walletUrl" : "https://your.wallet.com:8124",
 ```
 
 ## Example
