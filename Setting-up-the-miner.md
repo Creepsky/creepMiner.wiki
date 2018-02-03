@@ -515,6 +515,14 @@ array[strings], default = empty
 This is the whitelist for all URLs, that are allowed to be forwarded by the miner.
 The strings are read as a regex value.
 
+example:
+```
+"forwardUrls" : [
+   "^/burst&requestType=getMiningInfo$", <-- this will allow getMiningInfo requests
+   "^/burst&requestType=getAccount&accountId=\\d+$" <-- this will allow getAccount requests with dynamic account ids
+]
+```
+
 ### start
 
 boolean, optional, default = false
