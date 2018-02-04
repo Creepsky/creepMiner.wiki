@@ -2,6 +2,8 @@
 
 * [General](https://github.com/Creepsky/creepMiner/wiki/FAQ#general)
   * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ#why-are-there-different-executables)
+  * [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with)
+  * [Can you add...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-add)
 * [Mining](https://github.com/Creepsky/creepMiner/wiki/FAQ#mining)
   * [I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?](https://github.com/Creepsky/creepMiner/wiki/FAQ#i-have-multiple-miners-pointing-to-the-same-pool-it-shows-the-wrong-capacity-what-can-i-do)
   * [A plotreader just crashed while reading!](https://github.com/Creepsky/creepMiner/wiki/FAQ#a-plotreader-just-crashed-while-reading)
@@ -31,6 +33,20 @@ It shows, what processor types can be used in your config file.
 
 So basically the non-cpu version is also compiled with support for GPUs.
 You can customize your own version by using [CMake flags](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*).
+
+### Can you help me with...?
+
+Sure.
+- BTC: `129naZu8JLJaeEtzxYVuduSptJ3Wh23vEJ`
+- BCH: `129naZu8JLJaeEtzxYVuduSptJ3Wh23vEJ`
+- LTC: `LVxgQpHxkYc2pQorHV7L43WHoJBr1Fc75c`
+- BURST: `BURST-JBKL-ZUAV-UXMB-2G795`
+
+[![Join the chat at https://discord.gg/qnjyVQt](https://img.shields.io/badge/join-discord-blue.svg)](https://discord.gg/qnjyVQt)
+
+### Can you add...?
+
+See [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with) ;)
 
 ## Mining
 
