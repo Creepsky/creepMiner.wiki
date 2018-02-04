@@ -4,6 +4,7 @@
   * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ#why-are-there-different-executables)
   * [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with)
   * [Can you add...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-add)
+  * [I can't compile on...](https://github.com/Creepsky/creepMiner/wiki/FAQ#i-cant-compile-on)
 * [Mining](https://github.com/Creepsky/creepMiner/wiki/FAQ#mining)
   * [I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?](https://github.com/Creepsky/creepMiner/wiki/FAQ#i-have-multiple-miners-pointing-to-the-same-pool-it-shows-the-wrong-capacity-what-can-i-do)
   * [A plotreader just crashed while reading!](https://github.com/Creepsky/creepMiner/wiki/FAQ#a-plotreader-just-crashed-while-reading)
@@ -47,6 +48,15 @@ Sure.
 ### Can you add...?
 
 See [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with) ;)
+
+### I can't compile on...
+
+There are currently precompiled binaries for Windows and Debian (g++-5).
+Other than that, you have to compile them on your own; there are plenty of [tutorials on the wiki page](https://github.com/Creepsky/creepMiner/wiki).
+
+Please use [Google](https://google.com) and search for the errors you get, often there are other users with similiar stories.
+
+Otherwise see [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with).
 
 ## Mining
 
