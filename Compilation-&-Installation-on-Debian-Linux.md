@@ -48,7 +48,12 @@ Change the directory:
 cd creepMiner
 ```
 
-Run the POCO install script (it will download and install POCO for you):
+Either install POCO with your package manager:
+```
+apt-get install libpoco-dev
+```
+
+Or if you want the latest release of POCO, run the POCO install script (it will download and install POCO for you):
 ```
 sh ./install-poco.sh
 ```
