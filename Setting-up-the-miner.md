@@ -349,6 +349,22 @@ The miner will parse the paths and will create for every partitions (C:\, D:\, .
 
 On Linux, this can get a problem, because the file tree looks different, here the partitions become the top directory of the path (/media, ~/, ...).
 
+Example:
+```
+        "plots" : [
+            "/media/drive-a", <- traditional way
+            {
+                "path" : "/media/drive-b", <---- same as above but
+                "type" : "sequential"      <---- more verbose
+            },
+            {
+                "path" : "z:\\plots", <---- same as above but Windows
+                "type" : "sequential"
+            }
+        ],
+
+```
+
 ### processorType
 
 string, default = CPU
