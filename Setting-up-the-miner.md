@@ -6,7 +6,9 @@ Before starting the miner, you should look for a proper setup. A bad configured 
 
 When starting the miner, you can add an optional parameter with the relative or absolute path to the configuration file. The configuration file need to be valid JSON format. When in doubt, you can parse and validate your configuration [for example here](https://jsonformatter.curiousconcept.com).
 
-If you leave the optional parameter blank, the miner will look for a file named '**mining.conf**' inside the execution dir.
+If you leave the optional parameter blank, the miner will look for a file named '**mining.conf**' inside the execution dir or (if not found) inside the home dir (Linux: `~/.creepMiner/{version}`, Windows: `C:\Users\You\.creepMiner\{version}`).
+
+If nothing is found, a new default configuration will be created in the home dir.
 
 ## Possible settings
 
