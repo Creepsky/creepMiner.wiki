@@ -360,9 +360,12 @@ Example:
             {
                 "path" : "z:\\plots", <---- same as above but Windows
                 "type" : "sequential"
+            },
+            {
+                "path" : "z:/plots", <---- this is also valid on Windows
+                "type" : "parallel" <---- all files in z:/plots are read in parallel 
             }
         ],
-
 ```
 
 ### processorType
