@@ -352,18 +352,22 @@ On Linux, this can get a problem, because the file tree looks different, here th
 Example:
 ```
         "plots" : [
-            "/media/drive-a", <- traditional way
+            "/media/drive-a", <---- traditional way
             {
                 "path" : "/media/drive-b", <---- same as above but
                 "type" : "sequential"      <---- more verbose
             },
             {
-                "path" : "z:\\plots", <---- same as above but Windows
+                "path" : [
+                    "x:\\plots", <---- all of these 
+                    "y:\\plots", <---- drives will be
+                    "z:\\plots"  <---- read sequentially
+                ],
                 "type" : "sequential"
             },
             {
                 "path" : "z:/plots", <---- this is also valid on Windows
-                "type" : "parallel" <---- all files in z:/plots are read in parallel 
+                "type" : "parallel"  <---- all files in z:/plots are read in parallel 
             }
         ],
 ```
