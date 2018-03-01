@@ -6,8 +6,9 @@
 
 You can simply use [Homebrew](https://brew.sh) to install all packages. 
 For the lazy:
-
-`/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+```
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+```
 
 Install Pre-requisites:
 ```
