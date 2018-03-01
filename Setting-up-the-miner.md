@@ -256,7 +256,7 @@ int >= 0, default = 0
 
 This is the GPU platform index, that is used during GPU mining.
 
-### miningIntensity
+### intensity
 
 integer >= 0, optional, default = 3
 
