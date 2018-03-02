@@ -16,4 +16,4 @@ pip install conan
 * `cd creepMiner`
 * `conan install . --build=missing -s compiler.libcxx=libstdc++11`
 * `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE`
-* `make -j 2`
+* `make -j$(nproc)`
