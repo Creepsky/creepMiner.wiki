@@ -22,4 +22,4 @@ brew install cmake
 * `cd creepMiner`
 * `conan install . --build=missing`
 * `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE`
-* `make -j 2`
+* `make -j$(nproc)`
