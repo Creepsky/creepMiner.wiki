@@ -2,7 +2,7 @@
 
 - [python](https://www.python.org/downloads)
 - [pip](https://pip.pypa.io/en/stable/installing)
-- [conan] (http://docs.conan.io/en/latest/installation.html)
+- [conan](http://docs.conan.io/en/latest/installation.html)
 
 ## Install Pre-requisites:
 ```
