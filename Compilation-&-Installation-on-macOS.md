@@ -21,5 +21,5 @@ brew install cmake
 * `git clone -b development https://github.com/Creepsky/creepMiner` (Dev brach)
 * `cd creepMiner`
 * `conan install . --build=missing`
-* `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE`
+* `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE -DNO_GPU=ON`
 * `make -j$(nproc)`
