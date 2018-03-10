@@ -1,9 +1,8 @@
-Forwarding is a feature of the creepMiner that allows you to declare one creepMiner as a forwarder that takes the requests of other miners, pass them on to the destination and responsds the result back.
+Forwarding is a feature of the creepMiner that allows you to setup one creepMiner as a forwarder "master miner" that accepts requests from other miners, pass them on to the destination and responsds the result back.
 
 The main purpose of this feature is to divide the mining rig into a network of miners, where every miner has his own responsibilty.
 
 ## Howto
-
 To use the forwarding feature of the creepMiner, you have to activate the local HTTP server in the configuration file:
 
 ```
@@ -11,33 +10,19 @@ For newer releases
 ------------------
 "webserver" : {
    "start" : true,
-   "url" : "http://<IP>:<PORT>"
+   "url" : "http://0.0.0.0:8124"
 }
-
-For older releases
-------------------
-"Start Server": true,
-"serverUrl" : "http://<IP>:<PORT>",
-```
 
 Now you can connect other miners to the forwarding creepMiner:
 
 ```
-For newer releases
-------------------
 "mining" : {
    "urls" : {
-      "miningInfo" : "http://<IP>:<PORT>",
-      "submission" : "http://<IP>:<PORT>",
+      "miningInfo" : "http://<IP_OF_MASTER>:8124",
+      "submission" : "http://<IP_OF_MASTER>:8124",
       "wallet" : "http://<IP>:<PORT>"
    }
 }
-
-For older releases
-------------------
-"poolUrl" : "http://<IP>:<PORT>",
-"miningInfoUrl" : "http://<IP>:<PORT>",
-"walletUrl" : "http://<IP>:<PORT>"
 ```
 
 You don't have to set all 3 URLs to the URL of the forwarding miner. You could just use it partially:
