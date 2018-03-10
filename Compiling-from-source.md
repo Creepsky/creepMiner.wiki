@@ -3,8 +3,8 @@ The supported way to compile creepMiner is to use [conan](https://conan.io/downl
 
 ## Installing dependencies and [conan](https://conan.io/downloads)
 1. Install [python](https://www.python.org/downloads)
-2. Install [pip](https://pip.pypa.io/en/stable/installing)
-3. Install with `wget https://bootstrap.pypa.io/get-pip.py && pip install conan`
+2. Install [pip](https://pip.pypa.io/en/stable/installing) `wget https://bootstrap.pypa.io/get-pip.py && sudo python get-pip.py`
+3. Install conan `sudo pip install conan`
 
 ## Fetch creepMinder code
 * `git clone https://github.com/Creepsky/creepMiner` (Stable brach)
