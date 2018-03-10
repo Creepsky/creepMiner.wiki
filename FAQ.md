@@ -2,9 +2,8 @@
 
 * [General](https://github.com/Creepsky/creepMiner/wiki/FAQ#general)
   * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ#why-are-there-different-executables)
-  * [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with)
+  * [Can you help...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with)
   * [Can you add...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-add)
-  * [I can't compile on...](https://github.com/Creepsky/creepMiner/wiki/FAQ#i-cant-compile-on)
 * [Mining](https://github.com/Creepsky/creepMiner/wiki/FAQ#mining)
   * [I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?](https://github.com/Creepsky/creepMiner/wiki/FAQ#i-have-multiple-miners-pointing-to-the-same-pool-it-shows-the-wrong-capacity-what-can-i-do)
   * [A plotreader just crashed while reading!](https://github.com/Creepsky/creepMiner/wiki/FAQ#a-plotreader-just-crashed-while-reading)
@@ -16,7 +15,6 @@
 ## General
 
 ### Why are there different executables?
-
 Have a look at this line that shows up when you start the miner:
 
 ![compilation_units](https://user-images.githubusercontent.com/8005422/35326383-d4c6653c-00f6-11e8-8ea3-e219c71f96e3.PNG)
@@ -26,53 +24,32 @@ It shows, what processor types can be used in your config file.
 -<option>: feature is not present
 +<option>: feature is present
 ```
-
 | executable           | description                                       |
 | -------------------- | ------------------------------------------------- |
 | creepMiner(.exe)     | compiled with `+CUDA +OPENCL +SSE4 +AVX +AVX2`    |
 | creepMiner-cpu(.exe) | compiled with `-CUDA -OPENCL +SSE4 +AVX +AVX2`    |
 
 So basically the non-cpu version is also compiled with support for GPUs.
-You can customize your own version by using [CMake flags](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*).
 
 ### Can you help me with...?
-
-Sure.
+Sure. 
 - BTC: `129naZu8JLJaeEtzxYVuduSptJ3Wh23vEJ`
 - BCH: `129naZu8JLJaeEtzxYVuduSptJ3Wh23vEJ`
 - LTC: `LVxgQpHxkYc2pQorHV7L43WHoJBr1Fc75c`
 - BURST: `BURST-JBKL-ZUAV-UXMB-2G795`
 
+*remember* Creepsky works on this all free of charge, so even if you don't need help with the most wicked miner you could still donate to show your appreciation.
+
 [![Join the chat at https://discord.gg/qnjyVQt](https://img.shields.io/badge/join-discord-blue.svg)](https://discord.gg/qnjyVQt)
 
 ### Can you add...?
-
 See [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with) ;)
-
-### I can't compile on...
-
-There are currently precompiled binaries for Windows and Debian (g++-5).
-Other than that, you have to compile them on your own; there are plenty of [tutorials on the wiki page](https://github.com/Creepsky/creepMiner/wiki).
-
-Please use [Google](https://google.com) and search for the errors you get, often there are other users with similiar stories.
-
-Otherwise see [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with).
 
 ## Mining
 
 ### I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?
 
-Use the [forwarding feature](https://github.com/Creepsky/creepMiner/wiki/Forwarding) by simply pointing all miners to one forwarding miner in this configuration section:
-
-```
-"mining" : {
-    "urls" : {
-        "miningInfo" : "http://<IP>:<PORT>",
-        "submission" : "http://<IP>:<PORT>",
-        "wallet" : "https://wallet.burstcoin.ro"
-    }
-}
-```
+Use a [multi miner setup](https://github.com/Creepsky/creepMiner/wiki/Multi-miner-setup) by simply pointing all miners **miner nodes** to one forwarding miner **master miner** 
 
 ### A plotreader just crashed while reading!
 
