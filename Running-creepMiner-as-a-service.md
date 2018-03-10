@@ -1,10 +1,10 @@
 You can run creepMiner as as service in linux and Windows.
 
 # Linux distributions 
-*This applies to Ubuntu, Mint and possibly Debian, using systemd.*
+This applies to Ubuntu, Mint and possibly Debian, using systemd.
 
-`sudo cp -r creepMiner public /usr/local/bin/`
-`sudo vi /etc/systemd/system/creepMiner.service`
+1. Copy bin & webUI to system `sudo cp -r creepMiner public /usr/local/bin/`
+2. Add a service `sudo vi /etc/systemd/system/creepMiner.service`
 
 ```
 [Unit]
@@ -22,7 +22,7 @@ Restart=on-abort
 WantedBy=multi-user.target
 ```
 
-- after creating that file enter on the command line:
+4. Manage the service
 ```
 sudo systemctl daemon-reload
 sudo systemctl enable creepMiner
