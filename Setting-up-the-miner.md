@@ -6,107 +6,14 @@ Before starting the miner, you should look for a proper setup. A bad configured 
 
 When starting the miner, you can add an optional parameter with the relative or absolute path to the configuration file. The configuration file need to be valid JSON format. When in doubt, you can parse and validate your configuration [for example here](https://jsonformatter.curiousconcept.com).
 
-If you leave the optional parameter blank, the miner will look for a file named '**mining.conf**' inside the execution dir or (if not found) inside the home dir (Linux: `~/.creepMiner/{version}`, Windows: `C:\Users\You\.creepMiner\{version}`).
+If you leave the optional parameter blank, the miner will look for a file named '[**mining.conf**](https://github.com/Creepsky/creepMiner/wiki/Sample-mining.conf)' inside the execution dir or (if not found) inside the home dir (Linux: `~/.creepMiner/{version}`, Windows: `C:\Users\You\.creepMiner\{version}`).
 
 If nothing is found, a new default configuration will be created in the home dir.
 
 ## Possible settings
-
-A valid configuration file could look like this
-
-```
-{
-    "logging" : {
-        "config" : "information",
-        "general" : "information",
-        "logfile" : false,
-        "miner" : "information",
-        "nonceSubmitter" : "information",
-        "output" : {
-            "dirDone" : true,
-            "lastWinner" : true,
-            "nonceConfirmed" : true,
-            "nonceFound" : true,
-            "nonceFoundTooHigh" : false,
-            "nonceSent" : true,
-            "plotDone" : false
-        },
-        "outputType" : "terminal",
-        "path" : "",
-        "logfile" : false,
-        "plotReader" : "information",
-        "plotVerifier" : "information",
-        "progressBar" : {
-            "fancy" : true,
-            "steady" : true
-        },
-        "server" : "fatal",
-        "session" : "error",
-        "socket" : "off",
-        "useColors" : true,
-        "wallet" : "fatal"
-    },
-    "mining" : {
-        "benchmark" : {
-            "active" : false,
-            "interval" : 60
-        },
-        "bufferChunkCount" : 8,
-        "cpuInstructionSet" : "SSE2",
-        "getMiningInfoInterval" : 3,
-        "gpuDevice" : 0,
-        "gpuPlatform" : 0,
-        "intensity" : 1,
-        "maxBufferSizeMB" : 0,
-        "maxPlotReaders" : 0,
-        "passphrase" : {
-            "algorithm" : "aes-256-cbc",
-            "decrypted" : "",
-            "deleteKey" : false,
-            "encrypted" : "",
-            "iterations" : 1000,
-            "key" : "",
-            "salt" : ""
-        },
-        "plots" : [
-        ],
-        "processorType" : "CPU",
-        "rescanEveryBlock" : false,
-        "submissionMaxRetry" : 5,
-        "targetDeadline" : "0y 1m 0d 00:00:00",
-        "timeout" : 45,
-        "urls" : {
-            "miningInfo" : "http://pool.burstcoin.ro:8080",
-            "submission" : "http://pool.burstcoin.ro:8080",
-            "wallet" : "https://wallet.burstcoin.ro:443"
-        },
-        "useInsecurePlotfiles" : false,
-        "wakeUpTime" : 0,
-        "walletRequestRetryWaitTime" : 3,
-        "walletRequestTries" : 5
-    },
-    "webserver" : {
-        "activeConnections" : 4,
-        "calculateEveryDeadline" : false,
-        "connectionQueue" : 30,
-        "credentials" : {
-            "pass" : "",
-            "user" : ""
-        },
-        "cumulatePlotsizes" : true,
-        "forwardMinerNames" : true,
-        "forwardUrls" : [
-        ],
-        "start" : true,
-        "url" : "http://192.168.0.101:8080"
-    }
-}
-```
-
 Most of the present settings should be self explanatory, but let's have a look at each one of them.
 
 ## url
-
 Urls look always like this: `<scheme>://<host>:<port>`.
 - Scheme is the protocol, that is used (http, https, ftp, ftps, ...).
 - Host is the destination ip or canonical name for the ip (192.168.0.255, localhost, google, ...).
