@@ -6,49 +6,24 @@ The main purpose of this feature is to divide the mining rig into a network of m
 To use the forwarding feature of the creepMiner, you have to activate the local HTTP server in the configuration file:
 
 ```
-For newer releases
-------------------
 "webserver" : {
+   "forwardMinerNames" : false,
    "start" : true,
    "url" : "http://0.0.0.0:8124"
 }
-
+```
 Now you can connect other miners to the forwarding creepMiner:
-
 ```
 "mining" : {
    "urls" : {
       "miningInfo" : "http://<IP_OF_MASTER>:8124",
       "submission" : "http://<IP_OF_MASTER>:8124",
-      "wallet" : "http://<IP>:<PORT>"
+      "wallet" : "https://your.wallet.com:8125"
    }
 }
 ```
-
-You don't have to set all 3 URLs to the URL of the forwarding miner. You could just use it partially:
-
-```
-For newer releases
-------------------
-"mining" : {
-   "urls" : {
-      "miningInfo" : "http://http://your.pool.com:8124",
-      "submission" : "http://<IP>:<PORT>",
-      "wallet" : "https://your.wallet.com:8124"
-   }
-}
-
-For older releases
-------------------
-"poolUrl" : "http://your.pool.com:8124",
-"miningInfoUrl" : "http://<IP>:<PORT>",
-"walletUrl" : "https://your.wallet.com:8124",
-```
-
 ## Example
-
 Let us say you have a mining network of 4 miners A, B, C, D, a Wallet W and a pool P.
-
 ```
 A -> 5 TB
 B -> 1 TB
@@ -57,7 +32,6 @@ D -> 1 TB
 ```
 
 These are the connections:
-
 ```
 A -> P
 A -> W
