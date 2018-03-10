@@ -1,6 +1,6 @@
 # Quickstart
 
-## 1. Download and unpack
+## 1. Download and unzip
 
 1. Download the [latest version of the creepMiner](https://github.com/creepsky/creepminer/releases/latest) for your OS
     - use the 32-bit-version only if your system is 32 bit
