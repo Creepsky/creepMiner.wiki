@@ -1,0 +1,40 @@
+You can run creepMiner as as service in linux and Windows.
+
+# Linux distributions 
+*This applies to Ubuntu, Mint and possibly Debian, using systemd.*
+
+`sudo cp -r creepMiner public /usr/local/bin/`
+`sudo vi /etc/systemd/system/creepMiner.service`
+
+```
+[Unit]
+Description=creepMiner
+After=network.target
+
+[Service]
+Type=simple
+User=USERNAME
+ExecStart=/usr/local/bin/creepMiner
+WorkingDirectory=
+Restart=on-abort
+
+[Install]
+WantedBy=multi-user.target
+```
+
+- after creating that file enter on the command line:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable creepMiner
+sudo systemctl start creepMiner
+```
+
+# Microsoft Windows
+Its recommended to use [NSSM - the Non-Sucking Service Manager](https://nssm.cc/) 
+
+1. Download [NSSM](https://nssm.cc/release/nssm-2.24.zip)
+2. Extract and run `nssm.exe install`
+3. A small window will appear, now select the path of creepMiner.exe then enter `creepMiner` as the service name.
+4. Select install service
+
+*Note*: You can check if creepMiner service is running on the Task Manager>Services and find the name creepMiner and check its status if it is Running or Stopped.
