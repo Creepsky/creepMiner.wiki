@@ -2,7 +2,7 @@
 The supported way to compile creepMiner is to use [conan](https://conan.io/downloads) in combination with [CMake](https://cmake.org/download/).
 
 ## Installing dependencies and [conan](https://conan.io/downloads)
-1. Install compilers [g++, cpp, gcc, and cc] 'sudo apt-get install build-essential
+1. Install compilers [g++, cpp, gcc(https://gcc.gnu.org/), and cc]`sudo apt-get install build-essential
 2. Install [python](https://www.python.org/downloads)
 3. Install [pip](https://pip.pypa.io/en/stable/installing) `wget https://bootstrap.pypa.io/get-pip.py && sudo python get-pip.py`
 4. Install conan `sudo pip install conan`
