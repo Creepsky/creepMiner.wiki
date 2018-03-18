@@ -149,7 +149,7 @@ For using a CPU instruction set, the miner needs to be built with this feature (
 integer >= 1, default = 3
 
 The get mining info interval determines, how often the miner will ask for the mining info on server.
-The value is in seconds.
+The value is in seconds. **Note** Setting this to low could get your ip blacklisted by pool. 
 
 ### gpuDevice
 
