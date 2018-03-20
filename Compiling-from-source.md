@@ -89,3 +89,9 @@ NetSSL_OpenSSL
 Like for Poco, CUDA needs an environment variable too.
 
 The name for the variable must be **CUDA_ROOT** and have to target the root directory of CUDA.
+
+**Note**: CUDA only works with certain versions of clang or gcc
+If your system has a different version you can use that flag to set it.
+
+For example if your version of cuda accepts gcc up to version 6 & your version is 7 use:
+`-DCUDA_HOST_COMPILER=/usr/bin/gcc-6`
