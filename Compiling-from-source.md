@@ -38,10 +38,19 @@ Please see bellow for OS specific instructions, they might differ from the above
 * `conan install . --build=missing`
 * `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE -DNO_GPU=ON`
 
-### Debian
-If you want to use your GPU, install the [CUDA SDK](https://developer.nvidia.com/cuda-downloads)(or OpenCL; remember: CUDA has OpenCL already included).
+### Ubuntu
+If you want to use your GPU, install the latest CUDA SDK
+
 ```
-apt install nvidia-cuda-toolkit
+wget https://developer.nvidia.com/compute/cuda/9.1/Prod/local_installers/cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64
+sudo dpkg -i cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb
+sudo apt-key add /var/cuda-repo-9-1-local/7fa2af80.pub
+sudo apt-get update
+sudo apt-get install cuda libssl-dev ocl-icd-opencl-dev
+```
+If you already ran conan before remember to delete the cache:
+```
+find . -iwholename '*cmake*' -not -name CMakeLists.txt -delete 
 ```
 
 ### Windows 
