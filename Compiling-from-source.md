@@ -33,11 +33,6 @@ Have a look at what the different [CMake flags](https://github.com/Creepsky/cree
 ## OS specific instructions
 Please see bellow for OS specific instructions, they might differ from the above
 
-### macOS
-* `brew install cmake`
-* `conan install . --build=missing`
-* `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE -DNO_GPU=ON`
-
 ### Ubuntu
 If you want to use your GPU, install the latest CUDA SDK
 
@@ -51,6 +46,20 @@ sudo apt-get install cuda libssl-dev ocl-icd-opencl-dev
 If you already ran conan before remember to delete the cache:
 ```
 find . -iwholename '*cmake*' -not -name CMakeLists.txt -delete 
+```
+
+### macOS
+* `brew install cmake`
+* `conan install . --build=missing`
+* `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE -DNO_GPU=ON`
+
+If you want to use CUDA download the [CUDA Toolkit 9.1] (https://developer.nvidia.com/cuda-downloads) local installer, and lunch the downloaded installer package.
+
+Set up the development environment by modifying the PATH and DYLD_LIBRARY_PATH variables:
+```
+export PATH=/Developer/NVIDIA/CUDA-9.1/bin${PATH:+:${PATH}}
+export DYLD_LIBRARY_PATH=/Developer/NVIDIA/CUDA-9.1/lib\
+                           ${DYLD_LIBRARY_PATH:+:${DYLD_LIBRARY_PATH}}
 ```
 
 ### Windows 
