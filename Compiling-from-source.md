@@ -53,7 +53,7 @@ find . -iwholename '*cmake*' -not -name CMakeLists.txt -delete
 * `conan install . --build=missing`
 * `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE -DNO_GPU=ON`
 
-If you want to use CUDA download the [CUDA Toolkit 9.1] (https://developer.nvidia.com/cuda-downloads) local installer, and lunch the downloaded installer package.
+If you want to use CUDA download the [CUDA Toolkit 9.1](https://developer.nvidia.com/cuda-downloads) local installer, and lunch the downloaded installer package.
 
 Set up the development environment by modifying the PATH and DYLD_LIBRARY_PATH variables:
 ```
