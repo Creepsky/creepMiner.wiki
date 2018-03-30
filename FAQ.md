@@ -5,6 +5,7 @@
   * [Can you help...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with)
   * [Can you add...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-add)
 * [Mining](https://github.com/Creepsky/creepMiner/wiki/FAQ#mining)
+  * [I keep getting pool / wallet timeouts](https://github.com/Creepsky/creepMiner/wiki/FAQ#Pool-or-Wallet-timeouts)
   * [I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?](https://github.com/Creepsky/creepMiner/wiki/FAQ#i-have-multiple-miners-pointing-to-the-same-pool-it-shows-the-wrong-capacity-what-can-i-do)
   * [A plotreader just crashed while reading!](https://github.com/Creepsky/creepMiner/wiki/FAQ#a-plotreader-just-crashed-while-reading)
     * [bad allocation](https://github.com/Creepsky/creepMiner/wiki/FAQ#bad-allocation)
@@ -46,6 +47,10 @@ Sure.
 See [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with) ;)
 
 ## Mining
+
+### Pool or Wallet timeouts
+
+If you using IPv6 disabling it systemwide helps. This is not a miner issue.
 
 ### I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?
 
