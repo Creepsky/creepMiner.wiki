@@ -1,5 +1,3 @@
-# Setting up the miner
-
 ## The configuration file
 
 Before starting the miner, you should look for a proper setup. A bad configured miner will stress your computer and the server.
