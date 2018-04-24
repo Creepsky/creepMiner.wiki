@@ -430,6 +430,21 @@ string, optional, default = ""
 This value is the value of the username for the webserver.
 It will be hashed by the miner, when a plain-user is set.
 
+### certificate (currently only supported on windows)
+
+#### pass
+
+string, optional, default = ""
+
+This value is the password for the certificate.
+It will not be hashed by the miner.
+
+#### path
+string, optional, default = ""
+
+Full path and name of certificate, E.G. 
+"D:\\creepMiner\\certs\\localhost.pfx"
+
 ### cumulatePlotsizes
 
 boolean, default = true
