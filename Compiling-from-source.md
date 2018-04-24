@@ -53,7 +53,7 @@ find . -iwholename '*cmake*' -not -name CMakeLists.txt -delete
 * `conan install . --build=missing`
 * `cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE -DNO_GPU=ON`
 * `make -j$(nproc)`
-* `cp resources\public bin\ && cd bin && ./creepMiner`
+* `cp -r resources\public bin\ && cd bin && ./creepMiner`
 
 If you want to use CUDA download the [CUDA Toolkit 9.1](https://developer.nvidia.com/cuda-downloads) local installer, and lunch the downloaded installer package.
 
