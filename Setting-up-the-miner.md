@@ -146,6 +146,15 @@ It can be one of the following values:
 
 For using a CPU instruction set, the miner needs to be built with this feature (see [CMake flags](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*)).
 
+### databasePath
+
+string, default = see below
+
+If a config file is located in the same directory as the executable, the default databasePath will be in the same dir.
+If this is not the case, the default path is in the creepMiner home dir.
+
+This is the full path (directory + file + extension) to the database, that holds all statistical data, gathered on execution.
+
 ### getMiningInfoInterval
 
 integer >= 1, default = 3
