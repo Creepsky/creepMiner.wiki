@@ -3,6 +3,8 @@ Forwarding is a feature of the creepMiner that allows you to setup one creepMine
 
 The main purpose of this feature is to divide the mining rig into a network of miners, where every miner has his own responsibilty.
 
+**note** every deadline submission and getmininginfo is a connection, so dependent on the amount of nodes in your setup you might need to set the `activeConnections` accordingly.
+
 ## Howto
 To use the forwarding feature of the creepMiner, you have to activate the local HTTP server in the configuration file:
 
