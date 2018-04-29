@@ -8,6 +8,7 @@ To use the forwarding feature of the creepMiner, you have to activate the local 
 
 ```
 "webserver" : {
+   "activeConnections" : 256,
    "forwardMinerNames" : false,
    "start" : true,
    "url" : "http://0.0.0.0:8124"
