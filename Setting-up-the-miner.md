@@ -318,6 +318,12 @@ So the miner thinks, the server didn't get the nonce and retry the whole process
 
 You should set this setting to a value between 2 and 10. The more miners are mining at a pool, the more unconfirmed nonces you could get. Have in mind that the miner is intelligent enough to see when a nonce don't have to be confirmed anymore. So it is better to use a high value instead of a low one.
 
+### submitProbability
+
+number, >= 0, default 0.999
+
+This determines the dynamic target deadline. E.G. A submitprobability of 0.9 chooses the tragetDL each round such that you submit a dl in 90% of rounds
+
 ### targetDeadline
 
 string or integer >= 0, optional, default = 0
@@ -386,6 +392,12 @@ This value sets the wait time between every non successful wallet request.
 integer, optional, default = 5
 
 This value sets the maximal tries for a wallet request.
+
+### workerName
+
+string, optional, default = blank
+
+This value sets worker name.
 
 ### useInsecurePlotfiles
 
