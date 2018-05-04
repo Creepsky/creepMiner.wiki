@@ -157,10 +157,13 @@ This is the full path (directory + file + extension) to the database, that holds
 
 ### getMiningInfoInterval
 
-integer >= 1, default = 3
+integer >= 1, default = 3 (The value is in seconds)
 
-The get mining info interval determines, how often the miner will ask for the mining info on server.
-The value is in seconds. **Note** Setting this to low could get your ip blacklisted by pool. 
+This interval determines, how often the miner will ask for getMiningInfo. If the block heigh fetched on the server is higher than the one the miner has then a new block has started. 
+
+The following is checked (height | baseTarget | generationSignature | targetDeadline)
+
+**Note** Setting this to low could get your ip blacklisted by pool. 
 
 ### gpuDevice
 
