@@ -1,3 +1,7 @@
+# Old - please see conan instructions
+
+*note:* this method is on longer supported!
+
 1. **Download and install [CMake](https://cmake.org/download/).**
 
 For Windows, use the msi-installer or zip. The preferred way for Unix like systems is the local  appmanager. Only if you are familiar with building, download the source and build it yourself.
