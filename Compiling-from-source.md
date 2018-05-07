@@ -1,4 +1,4 @@
-**note:** please do this only if you have experience in what youre doing - _as creepSky would say (this shit is not easy)_
+**note:** please do this only if you have experience in what youre doing - _as Creepsky would say (this shit is not easy)_
 
 The supported way to compile creepMiner is to use [conan](https://conan.io/downloads) in combination with [CMake](https://cmake.org/download/).
 
