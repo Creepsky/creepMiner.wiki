@@ -15,22 +15,19 @@
 
 1. In the WebUI select plots
 
-2. Enter all plot directories you want to be read while mining into `plots`
+2. Enter all plot directories you want to be read while mining
     - on Windows, it looks like this: `C:\\plots` (double \\\\)
     - on Unix, it looks like this: `/Users/abc/plots`
 
 ### 2.2 Pool-Mining
 
-1. Enter the ip and the port (http://...:8124) of the pool into
-    1. `miningInfoUrl`
-    2. `poolUrl`
-2. *(optional)* Set a target deadline into `targetDeadline` or erase it
-    - you will not see any deadlines below this value
-    - if you leave this field empty, there is no target deadline
-    - if the pools target deadline is lower then yours, the miner will use it
+Enter the URL and port of the following:
+* `Mining Info`
+* `Submission`
+* `Wallet`
 
-### 2.2 [Solo-Mining](https://github.com/Creepsky/creepMiner/wiki/Solo-mining) (only if you have a looooot of mining power in form of hard disks)
-
+### 2.2 [Solo-Mining] (only if you have a looooot of mining power in form of hard disks)
+Edit `mining.conf` manually
 1. Enter your passphrase into `passphrase->decrypted`
     - your passphrase is the password for your wallet-account
     - don't worry, it will be encrypted after the first run of the creepMiner
