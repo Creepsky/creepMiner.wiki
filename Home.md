@@ -9,7 +9,7 @@ Welcome to the creepMiner  wiki!
     - if you are not sure if you have a 64-bit-system, try the 64-bit-version first (it will show an error if it is actually a 32-bit-system)
     - the pre-compiled version for Linux is only for Ubuntu/Debian-distributions
 2. Unpack the content to where you want it to be
-3. Open `mining.conf` with an editor of your choice
+3. Open `http://localhost:8124` and go to settings and configure the miner
 
 ## 2. Configuration
 
