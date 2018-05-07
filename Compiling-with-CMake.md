@@ -1,4 +1,4 @@
-# Old - please see [conan](https://github.com/Creepsky/creepMiner/wiki/Compiling-from-source)instructions
+# Old - please see [conan](https://github.com/Creepsky/creepMiner/wiki/Compiling-from-source) instructions
 
 *note:* this method is on longer supported!
 
