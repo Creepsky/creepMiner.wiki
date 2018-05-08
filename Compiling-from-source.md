@@ -106,6 +106,64 @@ NetSSL_OpenSSL
 4. open the project
 5. compile it
 
+### CentOS
+Tested on a clean minimal installation:
+http://isoredirect.centos.org/centos/7/isos/x86_64/CentOS-7-x86_64-Minimal-1708.iso
+
+update the system & reboot
+* `sudo yum -y update && sudo reboot`
+
+install Extra Packages for Enterprise Linux
+* `sudo yum -y install epel-release`
+
+install Software Collections (www.softwarecollections.org). It gives you the power to build, install, and use multiple versions of software on the same system, without affecting system-wide installed packages.
+* `sudo yum -y install centos-release-scl`
+
+add the devtoolset-4 collection, which includes gcc 5.3.1
+* `sudo yum -y install devtoolset-4`
+
+install cmake3, git and pip
+* `sudo yum -y install cmake3 git python-pip`
+
+upgrade pip
+* `sudo pip install --upgrade pip`
+
+install conan
+* `sudo pip install conan`
+
+enable devtoolset-4 software collection you get a "virtual" environment which includes gcc 5.3.1:
+```
+$ gcc --version
+scl enable devtoolset-4 bash
+```
+
+download creepminer
+```
+git clone https://github.com/Creepsky/creepMiner
+cd creepMiner
+```
+
+configure cmake3 to be used during installation
+NOTE: this is not the correct way to use cmake3, see: https://stackoverflow.com/questions/48831131/cmake-on-linux-centos-7-how-to-force-the-system-to-use-cmake3/48842999#48842999
+```
+mkdir cmake && ln -s $(which cmake3) cmake/cmake
+export PATH=$(pwd)/cmake:$PATH
+```
+
+check version (should be 3.x)
+* `cmake --version`
+
+compile
+NOTE: `conan install . --build=missing` downloads prebuilt packeges linked to incompatible libs
+```
+conan install . --build
+cmake CMakeLists.txt -DCMAKE_BUILD_TYPE=RELEASE -DNO_GPU=ON
+make
+```
+
+exit from devtoolset-4 software collection environment
+* `exit`
+
 #### CUDA
 Like for Poco, CUDA needs an environment variable too.
 
