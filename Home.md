@@ -9,6 +9,8 @@
 2. Unpack the content to where you want it to be
 3. Open `http://localhost:8124` and go to settings and configure the miner
 
+**note:** If you using a NAS or just want to use a docker container of creepMiner please download the [official container](https://hub.docker.com/r/whumphrey/creepminer)
+
 ## 2. Configuration
 
 ### 2.1 [Plot-files](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#plots-arraystring-required)
