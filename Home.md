@@ -1,6 +1,4 @@
-# Quick start guide
-
-## Download and start
+## Quick start guide
 
 - Download the [latest version of the creepMiner](https://github.com/creepsky/creepminer/releases/latest) for your OS
     - the pre-compiled version for Linux is only for Ubuntu/Debian-distributions
