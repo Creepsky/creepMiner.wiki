@@ -1,6 +1,6 @@
 ## The configuration file
 
-Before starting the miner, you should verify your configuration. A poorly configured miner can stress your computer and/or the pool server.
+Most users should use the web interface http://localhost:8124 to configure the miner. If you are running a funky setup and need to tweak feel free.
 
 When starting the miner, you can add an optional parameter with the relative or absolute path to the configuration file. The configuration file needs to be in properly formatted JSON. When in doubt, you can parse and validate your configuration [for example here](https://jsonformatter.curiousconcept.com).
 
@@ -411,6 +411,16 @@ From here the miner will fetch all wallet data, for example the name of the acco
 It can be an online wallet or a local wallet, run by you.
 
 If you leave the value empty (`"wallet" : ""`), all wallet features are disabled.
+
+### proxy (Introduced in 1.9.0)
+
+If your miner is behind a proxy, you may use the proxy feature to route your traffic through it. 
+
+```
+"proxy" : "proxy.net:3218" <-- proxy with no authentication required
+"proxy" : "user@proxy.net:3218" <-- with username
+"proxy" : "user:password@proxy.net:3218" <-- with username & password
+```
 
 ### walletRequestRetryWaitTime
 
