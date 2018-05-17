@@ -1,7 +1,11 @@
 # Forwarding
-Forwarding is a feature of the creepMiner that allows you to setup one creepMiner as a forwarder "master miner" that accepts requests from other miners, pass them on to the destination and responsds the result back.
+Forwarding is a feature of the creepMiner that allows you to setup one creepMiner as a forwarder "master miner" that accepts requests from other miners "worker nodes", and pass them on to the destination and responsds the result back.
 
-The main purpose of this feature is to divide the mining rig into a network of miners, where every miner has his own responsibilty.
+The main purpose of this feature is to divide the mining rig into a network of miners, where every miner has his own responsibility.
+
+The bellow diagram is an example of the creepTeams test bed.
+
+![](https://i.imgur.com/Bh1rfj9.png)
 
 **note** every deadline submission and getmininginfo is a connection, so dependent on the amount of nodes in your setup you might need to set the `activeConnections` accordingly.
 
@@ -20,7 +24,6 @@ Now you can connect other miners to the forwarding creepMiner:
 ```
 "mining" : {
    "urls" : {
-      "miningInfo" : "http://<IP_OF_MASTER>:8124",
       "submission" : "http://<IP_OF_MASTER>:8124",
       "wallet" : "https://your.wallet.com:8125"
    }
