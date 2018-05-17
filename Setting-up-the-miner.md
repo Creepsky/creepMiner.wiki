@@ -1,19 +1,19 @@
 ## The configuration file
 
-Before starting the miner, you should look for a proper setup. A bad configured miner will stress your computer and the server.
+Before starting the miner, you should verify your configuration. A poorly configured miner can stress your computer and/or the pool server.
 
-When starting the miner, you can add an optional parameter with the relative or absolute path to the configuration file. The configuration file need to be valid JSON format. When in doubt, you can parse and validate your configuration [for example here](https://jsonformatter.curiousconcept.com).
+When starting the miner, you can add an optional parameter with the relative or absolute path to the configuration file. The configuration file needs to be in properly formatted JSON. When in doubt, you can parse and validate your configuration [for example here](https://jsonformatter.curiousconcept.com).
 
 If you leave the optional parameter blank, the miner will look for a file named '[**mining.conf**](https://github.com/Creepsky/creepMiner/wiki/Sample-mining.conf)' inside the execution directory or if one is not found inside the home following directory:
 - *Linux:*    `~/.creepMiner/` 
 - *Windows:*  `C:\Users\You\.creepMiner\` 
 
-If nothing is found, a new default configuration will be created in execution directory else if the current user does not have permission to that it will wright it into the home directory.
+If no config is found, a new default configuration will be created in execution directory. If the current user does not have the correct permissions, the config will be written under the home directory above.
 
-If you using the deb package the binaries are installed in `/opt/creepMiner-{version}`.
+If you are using the .deb package, the binaries are installed in `/opt/creepMiner-{version}`.
 
-## Possible settings
-Most of the present settings should be self explanatory, but let's have a look at each one of them.
+## Configuration settings
+Most of the default settings should be self explanatory, but let's have a look at each one of them.
 
 ## url
 Urls look always like this: `<scheme>://<host>:<port>`.
@@ -23,13 +23,13 @@ Urls look always like this: `<scheme>://<host>:<port>`.
 
 ## logging
 
-The creepMiner logs a lot of his work. Logging is done through different channels. Every channel has a level, that says what is logged. Additionally the creepMiner logs everything into a log file.
+The creepMiner process has extensive logging through multiple channels. Every channel has a level, which enable what is logged. 
 
 ### path
 
 string, optional, default = ""
 
-The path, where the miner will create the log file. This is only the path (without the filename)! The filename of the logfile will be determined by the miner.
+The path where the miner will create the log file. This is only the path (without the filename)! The filename of the logfile will be determined by the miner.
 
 ### logfile
 
@@ -59,8 +59,8 @@ For example, if you set the level to **information**, you get every message with
 
 ### Destinations
 
-There are a number of logger in the creepMiner, that describes from where the message is coming.
-You can set for every logger an own log level.
+There are a number of loggers in creepMiner that describe where the message is coming from.
+You can set for the log level for each individual logger.
 
 | logger | description |
 | ------ | ----------- |
@@ -131,7 +131,7 @@ The interval, in which the benchmark is written into the file `benchmark.cvs` in
 
 int, >= 2, default = 8
 
-This is the amount of chunks, in which the buffer is split.
+This is the amount of chunks in which the buffer is split.
 Every chunk is only used by one memory unit (plot data), even if its smaller than the chunk count.
 
 Preferable a number `2^n`.
@@ -140,7 +140,7 @@ Preferable a number `2^n`.
 
 string, default = SSE2
 
-This is the CPU instruction set, that is used while CPU mining.
+This is the CPU instruction set that is used while CPU mining.
 It can be one of the following values:
 `SSE2, SSE4, AVX, AVX2`
 
@@ -159,7 +159,7 @@ This is the full path (directory + file + extension) to the database, that holds
 
 integer >= 1, default = 3 (The value is in seconds)
 
-This interval determines, how often the miner will ask for getMiningInfo. If the block heigh fetched on the server is higher than the one the miner has then a new block has started. 
+This interval determines how often the miner will ask for getMiningInfo. If the block height fetched on the server is higher than the one the miner has then a new block has started. 
 
 The following is checked (height | baseTarget | generationSignature | targetDeadline)
 
@@ -169,13 +169,13 @@ The following is checked (height | baseTarget | generationSignature | targetDead
 
 int >= 0, default = 0
 
-This is the GPU device index inside the gpuPlatform, that is used during GPU mining.
+This is the GPU device index inside the gpuPlatform that is used during GPU mining.
 
 ### gpuPlatform
 
 int >= 0, default = 0
 
-This is the GPU platform index, that is used during GPU mining.
+This is the GPU platform index that is used during GPU mining.
 
 ### intensity
 
@@ -192,10 +192,10 @@ In sum, never more then **maxBufferSizeMB** MB of RAM are used.
 integer >= 0, optional, default = 0
 
 This is the maximal global amount of RAM used during the mining process.
-All plot readers share the same cummulative amount, so try find a high enough value to supply all readers with memory. Otherwise the RAM can be the bottleneck.
+All plot readers share the same cumulative amount so try find a high enough value to supply all readers with memory. Otherwise RAM can become a bottleneck.
 
-If the value is 0, the miner will use as many memory, as it needs.
-However, this can cause problems on very large files.
+If the value is 0, the miner will use as much memory as it needs.
+This can cause problems on very large files.
 
 ### maxPlotReaders
 
@@ -207,13 +207,13 @@ If this value is 0 (default), as many plot readers will be created as plot devic
 
 ### passphrase
 
-If you want to mine solo you need to enter your passphrase. Because it would against your privacy to leave it for everybody readable in the configuration file, the creepMiner is equiped with an en/decryption.
+If you want to mine solo you need to enter your passphrase. The password is encrypted by creepMiner to protect your wallet.
 
 #### algorithm
 
 string, optional, default = "aes-256-cbc"
 
-This is the algorithm that is used for en/decryption. If you want to know all algorithms that you can use, use the command
+This is the algorithm that is used for en/decryption of your password. If you want to know all the algorithms that are available, use the command:
 
 ```
 openssl --help
@@ -236,7 +236,7 @@ If this field is true, the key is erased after every start of the miner.
 
 string, optional
 
-Here is the encrypted version of your passphrase located. It is automatically set when you first enter the passphrase into **decrypted**.
+This is where the encrypted version of your passphrase is located. It is automatically set when you first enter the passphrase into **decrypted**.
 
 #### iterations
 
@@ -297,7 +297,7 @@ Example:
 
 string, default = CPU
 
-This is the processing unit, that is used during mining.
+This is the processing unit that is used during mining.
 It can be one of the following values:
 
 `CPU, CUDA, OPENCL`
@@ -309,17 +309,17 @@ When using CPU, **cpuInstructionSet** is used as the CPU instruction set for the
 boolean, default = false
 
 Indicates, if the plot files inside the **plots** are scanned before the start of every block.
-This can be useful to add new plot files without shutting down the miner.
+This can be useful to add new plot files without having to shut down the miner.
 
 ### submissionMaxRetry
 
 number >= 0, required, default = 5
 
-When the pool don't confirm a sent nonce in **timeout** seconds, the miner will retry to send it and wait for another confirmation maximum **submissionMaxRetry** times.
+When the pool can't confirm a sent nonce in **timeout** seconds, the miner will retry to send it and wait for another confirmation maximum **submissionMaxRetry** times.
 The problem with the confirmations is, that almost every nonce is confirmed, but sometimes the server don't send it due to high workload.
-So the miner thinks, the server didn't get the nonce and retry the whole process. Every time the server has to verify your nonce, what causes a higher workload.
+So the miner thinks the server didn't get the nonce and will retry the whole process. Every time the server has to verify your nonce, it causes a higher workload.
 
-You should set this setting to a value between 2 and 10. The more miners are mining at a pool, the more unconfirmed nonces you could get. Have in mind that the miner is intelligent enough to see when a nonce don't have to be confirmed anymore. So it is better to use a high value instead of a low one.
+You should set this setting to a value between 2 and 10. The more miners are mining at a pool, the more unconfirmed nonces you could get. Keep in mind that the miner is intelligent enough to see when a nonce doesn't need to be confirmed anymore. So it is better to use a high value instead of a low one.
 
 ### submitProbability
 
