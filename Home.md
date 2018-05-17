@@ -9,7 +9,7 @@
 
 ## Configuration
 
-Open `http://localhost:8124` and go to settings and configure the miner
+Open up http://localhost:8124 in your favourite browser and go to settings. You can now configure your creepMiner
 
 ### Pool url's
 
