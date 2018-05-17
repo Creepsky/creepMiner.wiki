@@ -1,8 +1,8 @@
 <img align="right" src="https://i.imgur.com/DF4zkLm.png">
 
-# Old - please see [conan](https://github.com/Creepsky/creepMiner/wiki/Compiling-from-source) instructions
-
 *note:* this method is on longer supported!
+
+Old - please see [conan](https://github.com/Creepsky/creepMiner/wiki/Compiling-from-source) instructions
 
 1. **Download and install [CMake](https://cmake.org/download/).**
 
