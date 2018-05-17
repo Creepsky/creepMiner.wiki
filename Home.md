@@ -1,13 +1,13 @@
 
 
 ## Quick start guide! <img align="right" src="https://i.imgur.com/KsPZaKu.png">
-<img align="left" src="https://i.imgur.com/ZHispZu.png"> Download the latest version of the [creepMiner](https://github.com/creepsky/creepminer/releases/latest) for your OS
+<a href="https://github.com/creepsky/creepminer/releases/latest"><img align="left" src="https://i.imgur.com/ZHispZu.png"></a> Download the latest version of the [creepMiner](https://github.com/creepsky/creepminer/releases/latest) for your OS
 
 <img align="left" src="https://i.imgur.com/4sGS5kh.png"> Unpack / Install the download (zip / msi | tar.gz / deb) 
 
 <img align="left" src="https://i.imgur.com/dm4wWmV.png"> Start the miner (run creepMiner.exe or ./run.sh)
 
-**note:** If you using a NAS or just want to use a docker container of creepMiner please download the [official container](https://hub.docker.com/r/whumphrey/creepminer) <img src="https://i.imgur.com/QOyK6E1.png">
+**note:** If you using a NAS or just want to use a docker container of creepMiner please download the [official container](https://hub.docker.com/r/whumphrey/creepminer) <a href="https://hub.docker.com/r/whumphrey/creepminer"><img src="https://i.imgur.com/QOyK6E1.png"></a>
 
 ## [Configuration](http://localhost:8124)
 
