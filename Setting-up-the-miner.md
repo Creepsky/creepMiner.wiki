@@ -1,5 +1,4 @@
 ## The configuration file
-
 Most users should use the web interface http://localhost:8124 to configure the miner. If you are running a funky setup and need to tweak feel free.
 
 When starting the miner, you can add an optional parameter with the relative or absolute path to the configuration file. The configuration file needs to be in properly formatted JSON. When in doubt, you can parse and validate your configuration [for example here](https://jsonformatter.curiousconcept.com).
@@ -22,25 +21,17 @@ Urls look always like this: `<scheme>://<host>:<port>`.
 - Port is the destination port, where the protocol is usually listening for incoming requests (80, 21, ...).
 
 ## logging
-
 The creepMiner process has extensive logging through multiple channels. Every channel has a level, which enable what is logged. 
 
 ### path
-
-string, optional, default = ""
-
 The path where the miner will create the log file. This is only the path (without the filename)! The filename of the logfile will be determined by the miner.
 
 ### logfile
-
-boolean, optional, default = false
-
 If true, a logfile will be created. Otherwise the logging into a file will be disabled.
 
 ### Level
-
 For every channel you can set the level in the configuration file.
-Choose between the following level
+Choose between the following levels:
 
 | level | description |
 | ----- | ----------- |
@@ -58,7 +49,6 @@ Choose between the following level
 For example, if you set the level to **information**, you get every message with a level of **information** of higher (notice, warning, error, critical, fatal).
 
 ### Destinations
-
 There are a number of loggers in creepMiner that describe where the message is coming from.
 You can set for the log level for each individual logger.
 
@@ -76,9 +66,6 @@ You can set for the log level for each individual logger.
 | wallet | Messages from the wallet. |
 
 ### output
-
-boolean, optional, default = false
-
 There is some output in the miner, that you maybe don't want to see. This can be set in the "output" section.
 Every output is a boolean that indicates, if the output will be seen.
 
@@ -94,52 +81,31 @@ Every output is a boolean that indicates, if the output will be seen.
 
 ### progressBar
 #### fancy
-
-boolean, default = true
-
 When true, the progress bar will be a visual instead of only characters.
 
 #### steady
-
-boolean, default = true
-
 When true, the progress bar is always at the bottom of the terminal, when visible.
 Also it only takes max. one line.
 
 ### useColors
-
-boolean, default = true
-
 When true, colors are used in the terminal for output.
 
 ## mining
-
 ### benchmark
 #### active
-
-boolean, default = false
 
 When true, a benchmark is run during mining and written every <interval> seconds to a file called `benchmark.cvs`.
 
 #### interval
-
-int, >= 0, default = 60
-
 The interval, in which the benchmark is written into the file `benchmark.cvs` in seconds.
 
 ### bufferChunkCount
-
-int, >= 2, default = 8
-
 This is the amount of chunks in which the buffer is split.
 Every chunk is only used by one memory unit (plot data), even if its smaller than the chunk count.
 
 Preferable a number `2^n`.
 
 ### cpuInstructionSet
-
-string, default = SSE2
-
 This is the CPU instruction set that is used while CPU mining.
 It can be one of the following values:
 `SSE2, SSE4, AVX, AVX2`
@@ -147,13 +113,12 @@ It can be one of the following values:
 For using a CPU instruction set, the miner needs to be built with this feature (see [CMake flags](https://github.com/Creepsky/creepMiner/wiki/Compilation-&-Installation-with-CMake-1.7.*)).
 
 ### databasePath
-
-string, default = see below
-
 If a config file is located in the same directory as the executable, the default databasePath will be in the same dir.
 If this is not the case, the default path is in the creepMiner home dir.
 
 This is the full path (directory + file + extension) to the database, that holds all statistical data, gathered on execution.
+
+**note:** Should you wish to disable the database set it to blank.
 
 ### getMiningInfoInterval
 
