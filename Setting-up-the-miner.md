@@ -296,23 +296,14 @@ When the miner detects an error (Timeout, no connection, error messages E.G. 400
 ```
 
 #### submission
-
-[url](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#url), **required**
-
 This is the uri, where the miner will send found nonces and wait for confirmation.
 Can be a pool or a wallet (when solo mining).
 
 #### miningInfo
-
-[url](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#url), optional
-
 From here the miner will get mining instructions for new blocks.
 You can leave this setting empty. Then it will be set to **poolUrl**.
 
 #### wallet
-
-[url](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#url), optional
-
 From here the miner will fetch all wallet data, for example the name of the accounts or the last winner.
 It can be an online wallet or a local wallet, run by you.
 
@@ -401,14 +392,10 @@ example:
 
 **note:** For multi mining setup this should be set to false on your master node.
 
-
 ### start
 If you want, you can activate a local http server, run by the miner. There you can see informations of the mining process and simple controls.
 
 ### url
-
-[url](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#url), optional
-
 On this url the miner will deploy the http server. Keep in mind, that your port has to be unused.
 
 If you want to make the http server accessible from outside of the local computer, keep in mind to set the server url to the url, that the other computer see when they speak with yours.
