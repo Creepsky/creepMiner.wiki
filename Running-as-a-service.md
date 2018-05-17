@@ -1,6 +1,6 @@
 You can run creepMiner as as service in linux and Windows.
 
-# Linux distributions 
+## <img align="left" src="https://i.imgur.com/MWkSqj9.png">Linux distributions 
 This applies to Ubuntu, Mint and possibly Debian, using systemd.
 
 1. Copy bin & webUI to system `sudo cp -r creepMiner public /usr/local/bin/`
@@ -29,7 +29,7 @@ sudo systemctl enable creepMiner
 sudo systemctl start creepMiner
 ```
 
-# Microsoft Windows
+## <img align="left" src="https://i.imgur.com/Sbpe76K.png">Microsoft Windows
 Its recommended to use [NSSM - the Non-Sucking Service Manager](https://nssm.cc/) 
 
 1. Download [NSSM](https://nssm.cc/release/nssm-2.24.zip)
