@@ -1,3 +1,4 @@
+<img align="right" src="https://i.imgur.com/Qod652d.png">
 **note:** Only if you have a looooot of mining power in form of hard disks
 
 Edit `mining.conf` manually
