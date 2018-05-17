@@ -1,4 +1,4 @@
-<img align="left" src="https://i.imgur.com/UT5hAwG.png">
+<img align="right" src="https://i.imgur.com/UT5hAwG.png">
 
 * [General](https://github.com/Creepsky/creepMiner/wiki/FAQ#general)
   * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ#why-are-there-different-executables)
