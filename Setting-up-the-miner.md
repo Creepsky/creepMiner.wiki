@@ -359,14 +359,35 @@ Every communication with the server has a maximum waiting time of **timeout** se
 
 You should set this setting to a value between 20 and 60 seconds. The more active miners the pool has, the higher this value should be.
 
-### urls
+### [url](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#url)
 
-#### miningInfo
+Most people use a single URL, if you using a multi mining setup or would like to use fallback URL's then please see that section.
 
-[url](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#url), optional
+The format looks something like this for non fallback.
 
-From here the miner will get mining instructions for new blocks.
-You can leave this setting empty. Then it will be set to **poolUrl**.
+```
+"submission" : "http://pool.creepminer.net:8124",
+```
+
+#### Fallback URLs (Introduced in 1.9.0)
+Mining information and submissions will be fetched from the first specified URL. If it has an error, it will fail over to the next URL specified.
+
+##### The logic
+When the miner detects an error (Timeout, no connection, error messages E.G. 400, 404, 500) it will then pick the next address specified.
+
+- miningInfo - getMiningInfoInterval * timeout
+- submission - submissionMaxRetry * timeout
+
+```
+"miningInfo" : [
+    "https://master-miner:8124",
+    "http://pool.creepminer.net:8124"
+],
+"submission" : [
+    "http:///master-miner:8124",
+    "http://pool.creepminer.net:8124"
+],
+```
 
 #### submission
 
@@ -374,6 +395,13 @@ You can leave this setting empty. Then it will be set to **poolUrl**.
 
 This is the uri, where the miner will send found nonces and wait for confirmation.
 Can be a pool or a wallet (when solo mining).
+
+#### miningInfo
+
+[url](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#url), optional
+
+From here the miner will get mining instructions for new blocks.
+You can leave this setting empty. Then it will be set to **poolUrl**.
 
 #### wallet
 
