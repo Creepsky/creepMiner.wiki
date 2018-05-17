@@ -121,9 +121,6 @@ This is the full path (directory + file + extension) to the database, that holds
 **note:** Should you wish to disable the database set it to blank.
 
 ### getMiningInfoInterval
-
-integer >= 1, default = 3 (The value is in seconds)
-
 This interval determines how often the miner will ask for getMiningInfo. If the block height fetched on the server is higher than the one the miner has then a new block has started. 
 
 The following is checked (height | baseTarget | generationSignature | targetDeadline)
@@ -131,21 +128,12 @@ The following is checked (height | baseTarget | generationSignature | targetDead
 **Note** Setting this to low could get your ip blacklisted by pool. 
 
 ### gpuDevice
-
-int >= 0, default = 0
-
 This is the GPU device index inside the gpuPlatform that is used during GPU mining.
 
 ### gpuPlatform
-
-int >= 0, default = 0
-
 This is the GPU platform index that is used during GPU mining.
 
 ### intensity
-
-integer >= 0, optional, default = 3
-
 The mining intensity sets the amount of verifier threads, that verify plot files asynchronously read by the plotfile-reader.
 
 Every verifier reads a part of a plotfile with the size of maximal **[maxBufferSizeMB](https://github.com/Creepsky/creepMiner/wiki/Setting-up-the-miner#maxBufferSizeMB )** MB.
@@ -153,9 +141,6 @@ Every verifier reads a part of a plotfile with the size of maximal **[maxBufferS
 In sum, never more then **maxBufferSizeMB** MB of RAM are used.
 
 ### maxBufferSizeMB
-
-integer >= 0, optional, default = 0
-
 This is the maximal global amount of RAM used during the mining process.
 All plot readers share the same cumulative amount so try find a high enough value to supply all readers with memory. Otherwise RAM can become a bottleneck.
 
@@ -163,21 +148,14 @@ If the value is 0, the miner will use as much memory as it needs.
 This can cause problems on very large files.
 
 ### maxPlotReaders
-
-number >= 0, optional, default = 0
-
 This value sets the amount of asynchronous plot readers. Every plot reader reads a list of plot files inside a plot directory (or device).
 
 If this value is 0 (default), as many plot readers will be created as plot devices exist.
 
 ### passphrase
-
 If you want to mine solo you need to enter your passphrase. The password is encrypted by creepMiner to protect your wallet.
 
 #### algorithm
-
-string, optional, default = "aes-256-cbc"
-
 This is the algorithm that is used for en/decryption of your password. If you want to know all the algorithms that are available, use the command:
 
 ```
@@ -185,34 +163,19 @@ openssl --help
 ```
 
 #### decrypted
-
-string, optional
-
 If you enter your passphrase into this field, the creepMiner will encrypt it and write the encrypted version of it in the field **Encrypted**.
 After encryption the miner will clear this field!
 
 #### DeleteKey
-
-boolean, optional, default = true
-
 If this field is true, the key is erased after every start of the miner.
 
 #### encrypted
-
-string, optional
-
 This is where the encrypted version of your passphrase is located. It is automatically set when you first enter the passphrase into **decrypted**.
 
 #### iterations
-
-Integer, optional, default = 0
-
 This field basically says how strong your passphrase gets encrypted (how often).
 
 #### key
-
-string, optional
-
 This is the passphrase for your encrypted passphrase. Without it, it is not possible to decrypt it again!
 In combination with **DeleteKey = true**, this field gets deleted after every start of the creepMiner.
 This is done for security reasons.
@@ -221,15 +184,9 @@ The key is like the password for your passphrase. It is your choice to let it st
 Remember: if you set **DeleteKey = false**, an attacker can get your key and decrypt your passphrase, because the whole algorithm is open source!
 
 #### salt
-
-string, optional
-
 The salt is an additional security for your encrypted passphrase.
 
 ### plots
-
-array[string], required
-
 This setting shows the miner every directory with plotfiles inside of it.
 The miner will parse the paths and will create for every partitions (C:\, D:\, ...) a separate thread for reading. This is done for performance reasons.
 
@@ -259,9 +216,6 @@ Example:
 ```
 
 ### processorType
-
-string, default = CPU
-
 This is the processing unit that is used during mining.
 It can be one of the following values:
 
@@ -270,16 +224,10 @@ It can be one of the following values:
 When using CPU, **cpuInstructionSet** is used as the CPU instruction set for the CPU.
 
 ### rescanEveryBlock
-
-boolean, default = false
-
 Indicates, if the plot files inside the **plots** are scanned before the start of every block.
 This can be useful to add new plot files without having to shut down the miner.
 
 ### submissionMaxRetry
-
-number >= 0, required, default = 5
-
 When the pool can't confirm a sent nonce in **timeout** seconds, the miner will retry to send it and wait for another confirmation maximum **submissionMaxRetry** times.
 The problem with the confirmations is, that almost every nonce is confirmed, but sometimes the server don't send it due to high workload.
 So the miner thinks the server didn't get the nonce and will retry the whole process. Every time the server has to verify your nonce, it causes a higher workload.
@@ -287,15 +235,11 @@ So the miner thinks the server didn't get the nonce and will retry the whole pro
 You should set this setting to a value between 2 and 10. The more miners are mining at a pool, the more unconfirmed nonces you could get. Keep in mind that the miner is intelligent enough to see when a nonce doesn't need to be confirmed anymore. So it is better to use a high value instead of a low one.
 
 ### submitProbability
+This determines the dynamic target deadline. E.G. A submitprobability of 0.9 chooses the tragetDL each round such that you submit a dl in 90% of rounds.
 
-number, >= 0, default 0.999
-
-This determines the dynamic target deadline. E.G. A submitprobability of 0.9 chooses the tragetDL each round such that you submit a dl in 90% of rounds
+To disbale dynamic target deadline set this to 0 and then it will submit everyting bellow whats specified in targetDeadline
 
 ### targetDeadline
-
-string or integer >= 0, optional, default = 0
-
 Found nonces need to have a lower deadline then this value to be submitted. If targetDeadline is 0 (default), this feature is ignored.
 
 The target deadline can be given as a number (for example "targetDeadline" : 12345), which represents the total seconds of the deadline, or as a formatted string (for example "targetDeadline" : "1y 2d 12:34:56").
@@ -317,9 +261,6 @@ Here are some examples
 | 15d 12:34:56     | 1341296 |
 
 ### timeout
-
-real number >= 0, optional, default = 45.0
-
 Every communication with the server has a maximum waiting time of **timeout** seconds. If you set this value too low, the server has no time to react to your request. When the session is closed after a timeout, the server can't send you the response, although it could. It is a lose-lose situation, because you don't get your needed informations, and the server is spending time with pointless requests.
 
 You should set this setting to a value between 20 and 60 seconds. The more active miners the pool has, the higher this value should be.
@@ -388,27 +329,15 @@ If your miner is behind a proxy, you may use the proxy feature to route your tra
 ```
 
 ### walletRequestRetryWaitTime
-
-integer, optional, default = 3
-
 This value sets the wait time between every non successful wallet request.
 
 ### walletRequestTries
-
-integer, optional, default = 5
-
 This value sets the maximal tries for a wallet request.
 
 ### workerName
-
-string, optional, default = blank
-
 This value sets worker name.
 
 ### useInsecurePlotfiles
-
-boolean, default = false
-
 If you set this option to true, the miner will use also plotfiles, that can cause undefined behaviour while doing so.
 These are for example plotfiles, that are read while plotted, or have a malformed staggersize.
 
@@ -422,72 +351,43 @@ The miner will send simple read instruction to all HDDs, to prevent them from sl
 ## webserver
 
 ### activeConnections
-
-int >= 1, default = 4
-
 The amount of open connection handlers, that are processing incoming requests to the webserver.
 
 ### calculateEveryDeadline
-
-boolean, default = false
-
 If true, the miner will calculate every incoming deadline, that needs to be forwarded.
 Otherwise the miner will try to parse the deadlines from predefined fields inside the request.
 
 ### connectionQueue
-
-int >= 1, default = 30
-
 The amount of places in the list of connections, that are handled, whenever an active connection handler has time for it.
 When the queue is full, no more connections can be accepted, until the queue has 1 place left again.
 
 ### credentials
-
 #### pass
-
-string, optional, default = ""
-
 This value is the value of the password for the webserver.
 It will be hashed by the miner, when a plain-password is set.
 
 #### user
-
-string, optional, default = ""
-
 This value is the value of the username for the webserver.
 It will be hashed by the miner, when a plain-user is set.
 
 ### certificate (currently only supported on windows)
-
 #### pass
-
-string, optional, default = ""
-
 This value is the password for the certificate.
 It will not be hashed by the miner.
 
 #### path
-string, optional, default = ""
-
 Full path and name of certificate, E.G. 
 "D:\\creepMiner\\certs\\localhost.pfx"
 
 ### cumulatePlotsizes
-
-boolean, default = true
-
 If true, the miner adds the total plot size amount of all miners, that submit deadlines to the webserver.
 
 ### forwardMinerNames
-
-boolean, default = true
-
 If true, the real name of the deadline submitting miner is forwarded to the destination, instead of the name of the forwarding creepMiner.
 
+**note:** For multi mining setup this should be set to false on your master node.
+
 ### forwardUrls
-
-array[strings], default = empty
-
 This is the whitelist for all URLs, that are allowed to be forwarded by the miner.
 The strings are read as a regex value.
 
@@ -499,10 +399,10 @@ example:
 ]
 ```
 
+**note:** For multi mining setup this should be set to false on your master node.
+
+
 ### start
-
-boolean, optional, default = false
-
 If you want, you can activate a local http server, run by the miner. There you can see informations of the mining process and simple controls.
 
 ### url
