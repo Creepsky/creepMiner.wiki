@@ -1,5 +1,5 @@
 ## Quick start guide
-- :file_folder: Download the latest version of the [creepMiner](https://github.com/creepsky/creepminer/releases/latest) for your OS
+:file_folder: Download the latest version of the [creepMiner](https://github.com/creepsky/creepminer/releases/latest) for your OS
 - Unpack the content to where you want it to be
 - Start the miner
 
