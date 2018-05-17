@@ -1,3 +1,4 @@
+<img align="right" src="https://i.imgur.com/pEM3fHc.png">
 You can run creepMiner as as service in linux and Windows.
 
 ## <img align="left" src="https://i.imgur.com/Sbpe76K.png">Microsoft Windows
