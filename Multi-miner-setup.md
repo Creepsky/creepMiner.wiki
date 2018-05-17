@@ -1,4 +1,3 @@
-# Forwarding
 Forwarding is a feature of the creepMiner that allows you to setup one creepMiner as a forwarder "master miner" that accepts requests from other miners "worker nodes", and pass them on to the destination and responsds the result back.
 
 The main purpose of this feature is to divide the mining rig into a network of miners, where every miner has his own responsibility.
