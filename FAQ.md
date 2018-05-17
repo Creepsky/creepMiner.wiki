@@ -1,5 +1,3 @@
-# FAQ
-
 * [General](https://github.com/Creepsky/creepMiner/wiki/FAQ#general)
   * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ#why-are-there-different-executables)
   * [Can you help...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with)
