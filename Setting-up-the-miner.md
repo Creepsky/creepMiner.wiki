@@ -20,7 +20,7 @@ Urls look always like this: `<scheme>://<host>:<port>`.
 - Host is the destination ip or canonical name for the ip (192.168.0.255, localhost, google, ...).
 - Port is the destination port, where the protocol is usually listening for incoming requests (80, 21, ...).
 
-## <img align="left" src="https://https://i.imgur.com/fGk9QMn.png">logging
+## <img align="left" src="https://i.imgur.com/J5qcv21.png">logging
 The creepMiner process has extensive logging through multiple channels. Every channel has a level, which enable what is logged. 
 
 ### path
