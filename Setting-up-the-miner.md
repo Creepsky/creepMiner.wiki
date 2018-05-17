@@ -1,8 +1,8 @@
 <img align="right" src="https://i.imgur.com/7rumJek.png">
 
-## The configuration file
 Most users should use the web interface http://localhost:8124 to configure the miner. If you are running a funky setup and need to tweak feel free.
 
+## The configuration file
 When starting the miner, you can add an optional parameter with the relative or absolute path to the configuration file. The configuration file needs to be in properly formatted JSON. When in doubt, you can parse and validate your configuration [for example here](https://jsonformatter.curiousconcept.com).
 
 If you leave the optional parameter blank, the miner will look for a file named '[**mining.conf**](https://github.com/Creepsky/creepMiner/wiki/Sample-mining.conf)' inside the execution directory or if one is not found inside the home following directory:
