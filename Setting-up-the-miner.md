@@ -1,3 +1,5 @@
+<img align="right" src="https://i.imgur.com/7rumJek.png">
+
 ## The configuration file
 Most users should use the web interface http://localhost:8124 to configure the miner. If you are running a funky setup and need to tweak feel free.
 
