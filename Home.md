@@ -1,7 +1,9 @@
 ## Quick start guide
 :file_folder: Download the latest version of the [creepMiner](https://github.com/creepsky/creepminer/releases/latest) for your OS
-- Unpack the content to where you want it to be
-- Start the miner
+
+:hourglass: Unpack / Install the download (zip / msi | tar.gz / deb) 
+
+:tada: Start the miner (run creepMiner.exe or ./run.sh)
 
 **note:** If you using a NAS or just want to use a docker container of creepMiner please download the [official container](https://hub.docker.com/r/whumphrey/creepminer)
 
