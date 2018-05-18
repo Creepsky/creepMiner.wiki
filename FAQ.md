@@ -46,7 +46,7 @@ Sure.
 ### Can you add...?
 See [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with) ;)
 
-## <img align="left" src="https://i.imgur.com/VsOfsv7.png"> Mining
+## <img align="left" src="https://i.imgur.com/VsOfsv7.png">Mining
 
 ### Pool or Wallet timeouts
 
@@ -70,7 +70,7 @@ Change this section in the configuration file to limit the maximum amount of mem
 }
 ```
 
-## <img align="left" src="https://i.imgur.com/Ai5Qmna.png"> Webserver
+## <img align="left" src="https://i.imgur.com/Ai5Qmna.png">Webserver
 
 ### What does 'You are running the webserver without protecting it with an username and/or password!' mean?
 
