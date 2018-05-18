@@ -2,8 +2,6 @@
 
 * [General](https://github.com/Creepsky/creepMiner/wiki/FAQ#general)
   * [Why are there different executables?](https://github.com/Creepsky/creepMiner/wiki/FAQ#why-are-there-different-executables)
-  * [Can you help...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with)
-  * [Can you add...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-add)
 * [Mining](https://github.com/Creepsky/creepMiner/wiki/FAQ#mining)
   * [I keep getting pool / wallet timeouts](https://github.com/Creepsky/creepMiner/wiki/FAQ#Pool-or-Wallet-timeouts)
   * [I have multiple miners pointing to the same pool. It shows the wrong capacity, what can I do?](https://github.com/Creepsky/creepMiner/wiki/FAQ#i-have-multiple-miners-pointing-to-the-same-pool-it-shows-the-wrong-capacity-what-can-i-do)
@@ -12,7 +10,9 @@
 * [Webserver](https://github.com/Creepsky/creepMiner/wiki/FAQ#webserver)
   * [What does 'You are running the webserver without protecting it with an username and/or password!' mean?](https://github.com/Creepsky/creepMiner/wiki/FAQ#what-does-you-are-running-the-webserver-without-protecting-it-with-an-username-andor-password-mean)
   * [My webinterface is showing a page, but no data](https://github.com/Creepsky/creepMiner/wiki/FAQ#my-webinterface-is-showing-a-page-but-no-data)
-
+* [Other](https://github.com/Creepsky/creepMiner/wiki/FAQ#other)
+  * [Can you help...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with)
+  * [Can you add...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-add)
 ## General
 
 ### Why are there different executables?
@@ -31,20 +31,6 @@ It shows, what processor types can be used in your config file.
 | creepMiner-cpu(.exe) | compiled with `-CUDA -OPENCL +SSE4 +AVX +AVX2`    |
 
 So basically the non-cpu version is also compiled with support for GPUs.
-
-### Can you help me with...?
-Sure. 
-- BTC: `129naZu8JLJaeEtzxYVuduSptJ3Wh23vEJ`
-- BCH: `129naZu8JLJaeEtzxYVuduSptJ3Wh23vEJ`
-- LTC: `LVxgQpHxkYc2pQorHV7L43WHoJBr1Fc75c`
-- BURST: `BURST-JBKL-ZUAV-UXMB-2G795`
-
-*remember* Creepsky works on this all free of charge, so even if you don't need help with the most wicked miner you could still donate to show your appreciation.
-
-[![Join the chat at https://discord.gg/qnjyVQt](https://img.shields.io/badge/join-discord-blue.svg)](https://discord.gg/qnjyVQt)
-
-### Can you add...?
-See [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with) ;)
 
 ## <img align="left" src="https://i.imgur.com/VsOfsv7.png">Mining
 
@@ -101,3 +87,36 @@ If you want to use the webinterface only on the same computer that is running th
 
 If you want to use the webinterface also from other computers, use the public IP of the computer.
 For example: if you want to use it from the same network, enter the local IP.
+
+## General
+
+### Why are there different executables?
+Have a look at this line that shows up when you start the miner:
+
+![compilation_units](https://user-images.githubusercontent.com/8005422/35326383-d4c6653c-00f6-11e8-8ea3-e219c71f96e3.PNG)
+
+It shows, what processor types can be used in your config file.
+```
+-<option>: feature is not present
++<option>: feature is present
+```
+| executable           | description                                       |
+| -------------------- | ------------------------------------------------- |
+| creepMiner(.exe)     | compiled with `+CUDA +OPENCL +SSE4 +AVX +AVX2`    |
+| creepMiner-cpu(.exe) | compiled with `-CUDA -OPENCL +SSE4 +AVX +AVX2`    |
+
+So basically the non-cpu version is also compiled with support for GPUs.
+
+### Can you help me with...?
+Sure. 
+- BTC: `129naZu8JLJaeEtzxYVuduSptJ3Wh23vEJ`
+- BCH: `129naZu8JLJaeEtzxYVuduSptJ3Wh23vEJ`
+- LTC: `LVxgQpHxkYc2pQorHV7L43WHoJBr1Fc75c`
+- BURST: `BURST-JBKL-ZUAV-UXMB-2G795`
+
+*remember* Creepsky works on this all free of charge, so even if you don't need help with the most wicked miner you could still donate to show your appreciation.
+
+[![Join the chat at https://discord.gg/qnjyVQt](https://img.shields.io/badge/join-discord-blue.svg)](https://discord.gg/qnjyVQt)
+
+### Can you add...?
+See [Can you help me with...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-help-me-with) ;)
