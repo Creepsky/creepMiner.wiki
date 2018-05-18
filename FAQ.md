@@ -15,7 +15,7 @@
   * [Can you add...?](https://github.com/Creepsky/creepMiner/wiki/FAQ#can-you-add)
 ## General
 
-### <img align="left" src="https://i.imgur.com/qfsMbwY.png">Why are there different executables?
+### <img align="left" src="https://i.imgur.com/TKrImJI.png">Why are there different executables?
 Have a look at this line that shows up when you start the miner:
 
 ![compilation_units](https://user-images.githubusercontent.com/8005422/35326383-d4c6653c-00f6-11e8-8ea3-e219c71f96e3.PNG)
