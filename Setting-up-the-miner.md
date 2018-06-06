@@ -93,13 +93,6 @@ Also it only takes max. one line.
 When true, colors are used in the terminal for output.
 
 ## <img align="left" src="https://i.imgur.com/VsOfsv7.png"> mining
-### benchmark
-#### active
-
-When true, a benchmark is run during mining and written every <interval> seconds to a file called `benchmark.cvs`.
-
-#### interval
-The interval, in which the benchmark is written into the file `benchmark.cvs` in seconds.
 
 ### bufferChunkCount
 This is the amount of chunks in which the buffer is split.
