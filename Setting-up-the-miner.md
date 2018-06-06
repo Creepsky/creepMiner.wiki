@@ -89,6 +89,9 @@ When true, the progress bar will be a visual instead of only characters.
 When true, the progress bar is always at the bottom of the terminal, when visible.
 Also it only takes max. one line.
 
+### verbose
+When true, some output is truncated and uses less lines.
+
 ### useColors
 When true, colors are used in the terminal for output.
 
