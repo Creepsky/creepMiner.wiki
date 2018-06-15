@@ -25,8 +25,8 @@ After=network.target
 [Service]
 Type=simple
 User=USERNAME
-ExecStart=/usr/local/bin/creepMiner
-WorkingDirectory=/usr/local/bin/
+ExecStart=/usr/local/bin/creepMiner/run.sh
+WorkingDirectory=/usr/local/bin/creepMiner
 Restart=on-abort
 
 [Install]
