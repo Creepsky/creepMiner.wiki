@@ -50,6 +50,11 @@ If you already ran conan before remember to delete the cache:
 ```
 find . -iwholename '*cmake*' -not -name CMakeLists.txt -delete 
 ```
+If you are using 18.04 and want to compile creepMiner with CUDA support then you have to force using gcc version 6:
+export CC=/usr/bin/gcc-6
+export CXX=/usr/bin/g++-6
+conan install . --build=missing -s compiler.libcxx=libstdc++11 -s compiler.version=6
+Now you can call cmake with your desired options.
 
 ### macOS
 * `brew install cmake`
