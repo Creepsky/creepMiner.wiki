@@ -52,13 +52,13 @@ W < A < B < D
     C
 ```
 
-### Mining informations
+### Mining information
 
-A forwarding miner will always send his own local mining informations back. He can do this only if he got them from a pool or wallet before.
+A forwarding miner will always send his own local mining information back. He can do this only if he got them from a pool or wallet before.
 
 ### Submit nonces
 
-When a miner find a good nonce, he sends it to the pool he is connected to. If the pool is a creepMiner, the nonce gets forwarded, until it gets to a pool or wallet.
+When a miner finds a good nonce, it sends it to the pool that it is connected to. If the pool is a creepMiner master, the nonce gets forwarded until it reaches the actual pool or wallet.
 
 Because of the split into chunks of mining plots it can happen, that not the whole mining capacity of the rig is transmitted.
 
