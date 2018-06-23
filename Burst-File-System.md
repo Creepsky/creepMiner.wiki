@@ -14,7 +14,11 @@ sudo python3 bfs.py w /dev/sdX plotfile1 plotfile2 ...
 
 3. Set access permissions so creepMiner can be run without root:
 ```
-sudo python3 bfs.py p /dev/sdX
+sudo chmod a+r /dev/sdX
+or
+sudo python3 bfs.py p
+adjusts the access permissions for all BFS disks, or add a udev rule
+SUBSYSTEM=="block", ATTRS{idProduct}=="0727", ATTRS{serial}=="000000000207", ACTION=="add", RUN+="/bin/chmod 664 /dev/$name"
 ```
 
 For further possible commands for bfs.py see https://github.com/brmmm3/plotTools.
