@@ -10,9 +10,9 @@ Now you can compile by using **make** command, and the miner should be compiled 
 
 Then edit the _run.sh_ file to:
 
-#!/bin/sh
-export LD_LIBRARY_PATH="/usr/local/lib:$LD_LIBRARY_PATH"
-./creepMiner
+`#!/bin/sh`
+`export LD_LIBRARY_PATH="/usr/local/lib:$LD_LIBRARY_PATH"`
+`./creepMiner`
 
 Then use **sudo ldconfig** to update the library cache.
 
